@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "climax.runtime-compatibility/1",
+  "description": "Historical v1/v2 branches retain their existing serialized contracts. Clean baseline v3 binds semantic capabilities while mutable code selection belongs to the protected current activation tuple; metadata alone authorizes no installation or fallback.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.runtime-compatibility/1"
+        },
+        "runtime_abi": {
+          "const": "climax.production-runtime/2"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "durable_contract": {
+          "const": "climax.production-owner/1"
+        },
+        "reads": {
+          "const": [
+            "climax.production-owner/1"
+          ]
+        },
+        "writes": {
+          "const": "climax.production-owner/1"
+        },
+        "legacy_releases": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "pi_update": {
+          "const": "same_worker_only"
+        }
+      },
+      "required": [
+        "schema",
+        "runtime_abi",
+        "version",
+        "durable_contract",
+        "reads",
+        "writes",
+        "legacy_releases",
+        "pi_update"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.runtime-compatibility/2"
+        },
+        "runtime_abi": {
+          "const": "climax.production-runtime/2"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "durable_contract": {
+          "const": "climax.production-owner/1"
+        },
+        "reads": {
+          "const": [
+            "climax.production-owner/1"
+          ]
+        },
+        "writes": {
+          "const": "climax.production-owner/1"
+        },
+        "legacy_releases": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "pi_update": {
+          "const": "same_worker_only"
+        },
+        "domains": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "store_format": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+              },
+              "reads": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                },
+                "minItems": 1
+              },
+              "writes": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                }
+              },
+              "recovery": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                }
+              },
+              "migration_id": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "store_format",
+              "reads",
+              "writes",
+              "recovery",
+              "migration_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "runtime_abi",
+        "version",
+        "durable_contract",
+        "reads",
+        "writes",
+        "legacy_releases",
+        "pi_update",
+        "domains"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.runtime-compatibility/3"
+        },
+        "runtime_abi": {
+          "const": "climax.production-runtime/2"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "durable_contract": {
+          "const": "climax.production-owner/1"
+        },
+        "reads": {
+          "const": [
+            "climax.production-owner/1"
+          ]
+        },
+        "writes": {
+          "const": "climax.production-owner/1"
+        },
+        "domains": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "store_format": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+              },
+              "reads": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                },
+                "minItems": 1
+              },
+              "writes": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                }
+              },
+              "recovery": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                }
+              },
+              "migration_id": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9._-]*(/[a-z0-9._-]+)+$"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "store_format",
+              "reads",
+              "writes",
+              "recovery",
+              "migration_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "runtime_abi",
+        "version",
+        "durable_contract",
+        "reads",
+        "writes",
+        "domains"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

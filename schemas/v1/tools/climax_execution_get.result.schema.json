@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/tools/climax_execution_get.result.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "request_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "workspace_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "workspace_generation": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "capability_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "capability_schema_version": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "dispatch_state": {"enum": ["admitted", "dispatching", "kernel_observed", "pre_t0_failed", "cancelled_pre_t0"]},
+        "request_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "state": {"type": "string", "minLength": 1, "maxLength": 64},
+        "effect_started": {"type": "boolean"},
+        "result": {"oneOf": [{"type": "object", "maxProperties": 128}, {"type": "null"}]},
+        "cleanup_state": {"oneOf": [{"type": "string", "maxLength": 256}, {"type": "null"}]}
+      },
+      "required": [
+        "operation_id", "workspace_id", "workspace_generation", "capability_id",
+        "capability_schema_version", "dispatch_state", "request_digest", "state",
+        "effect_started", "result", "cleanup_state"
+      ]
+    }
+  },
+  "required": ["schema_version", "request_id", "observed_at", "data"]
+}

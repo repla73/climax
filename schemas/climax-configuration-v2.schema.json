@@ -1,0 +1,1081 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:configuration:2",
+  "description": "Provider-neutral desired configuration. Native validation authenticates exact identities, routes, scopes, provider profiles and commitments. This document never grants permission or resolves secrets.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "climax.configuration/2"
+    },
+    "connections": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/profile"
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "max_events": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "retention_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 31536000000
+        }
+      },
+      "required": [
+        "enabled",
+        "max_events",
+        "retention_ms"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "connections",
+    "profiles",
+    "diagnostics"
+  ],
+  "$defs": {
+    "validity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "until_revoked"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "expires_at"
+            },
+            "expires_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "expires_ms"
+          ]
+        }
+      ]
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "transport": {
+          "enum": [
+            "openai_tunnel",
+            "cloudflare_tunnel",
+            "tailscale"
+          ]
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peer_uid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "admission": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration_ref": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "settings": {
+          "type": "object"
+        },
+        "session_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 86400000
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        },
+        "instance": {
+          "$ref": "#/$defs/instance"
+        }
+      },
+      "required": [
+        "enabled",
+        "transport",
+        "principal",
+        "application",
+        "application_generation",
+        "peer_uid",
+        "admission",
+        "profile",
+        "configuration_ref",
+        "settings",
+        "session_ms",
+        "validity",
+        "instance"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "transport": {
+                "const": "cloudflare_tunnel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "instance": {
+                "properties": {
+                  "exposure": {
+                    "const": "public"
+                  },
+                  "secret_refs": {
+                    "required": [
+                      "tunnel"
+                    ],
+                    "maxProperties": 1
+                  }
+                }
+              },
+              "settings": {
+                "$ref": "#/$defs/cloudflare_settings"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transport": {
+                "const": "tailscale"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "instance": {
+                "properties": {
+                  "exposure": {
+                    "const": "private_tailnet"
+                  },
+                  "secret_refs": {
+                    "required": [
+                      "tls_cert",
+                      "tls_key"
+                    ],
+                    "maxProperties": 2
+                  }
+                }
+              },
+              "settings": {
+                "$ref": "#/$defs/tailscale_settings"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "transport": {
+                "const": "openai_tunnel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "instance": {
+                "properties": {
+                  "exposure": {
+                    "const": "provider_permitted_callers"
+                  },
+                  "secret_refs": {
+                    "required": [
+                      "metadata",
+                      "tunnel"
+                    ],
+                    "maxProperties": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "object"
+        },
+        "identity": {
+          "type": "object"
+        },
+        "bounds": {
+          "type": "object"
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "shell": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "required": [
+        "target",
+        "identity",
+        "bounds",
+        "workspace",
+        "shell",
+        "timeout_ms",
+        "validity"
+      ]
+    },
+    "secret_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "openai_tunnel",
+            "cloudflare_tunnel",
+            "tailscale"
+          ]
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "enum": [
+            "metadata",
+            "tunnel",
+            "tls_cert",
+            "tls_key"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        }
+      },
+      "required": [
+        "provider",
+        "instance",
+        "operation",
+        "path"
+      ]
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "object"
+        },
+        "protocol": {
+          "const": "climax.native/1"
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "project_id",
+        "target",
+        "protocol",
+        "profile"
+      ]
+    },
+    "instance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "exposure": {
+          "enum": [
+            "provider_permitted_callers",
+            "public",
+            "private_tailnet"
+          ]
+        },
+        "routes": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 128,
+          "additionalProperties": {
+            "$ref": "#/$defs/route"
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on_disable": {
+              "const": "finish"
+            },
+            "drain_timeout_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 300000
+            },
+            "reconnect_backoff_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "on_disable",
+            "drain_timeout_ms",
+            "reconnect_backoff_ms"
+          ]
+        },
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "interval_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 300000
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 30000
+            }
+          },
+          "required": [
+            "interval_ms",
+            "timeout_ms"
+          ]
+        },
+        "secret_refs": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 2,
+          "additionalProperties": {
+            "$ref": "#/$defs/secret_reference"
+          }
+        }
+      },
+      "required": [
+        "generation",
+        "exposure",
+        "routes",
+        "lifecycle",
+        "health",
+        "secret_refs"
+      ]
+    },
+    "native": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "socket": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "uid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "gid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application_generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "session_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 86400000
+        },
+        "request_timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 120000
+        }
+      },
+      "required": [
+        "socket",
+        "uid",
+        "gid",
+        "application",
+        "application_generation",
+        "session_ms",
+        "request_timeout_ms"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "client": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frontend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "audience",
+        "resource",
+        "client",
+        "frontend",
+        "context_digest"
+      ]
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "climax.provider-context/1"
+        },
+        "adapter": {
+          "enum": [
+            "cloudflare-access-human/1",
+            "cloudflare-access-service/1",
+            "tailscale-whois/1"
+          ]
+        },
+        "client_claim": {
+          "type": "null"
+        },
+        "required_claims": {
+          "type": "object",
+          "maxProperties": 0
+        },
+        "action_scopes": {
+          "type": "object",
+          "maxProperties": 0
+        }
+      },
+      "required": [
+        "schema",
+        "adapter",
+        "client_claim",
+        "required_claims",
+        "action_scopes"
+      ]
+    },
+    "cloudflare_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "climax.connection-settings/2"
+        },
+        "authentication": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "const": "climax.authentication-config/2"
+            },
+            "mode": {
+              "const": "single_owner"
+            },
+            "owner_principal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profile": {
+              "type": "object"
+            },
+            "rules": {
+              "$ref": "#/$defs/rules"
+            },
+            "context": {
+              "$ref": "#/$defs/context"
+            },
+            "subjects": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "schema",
+            "mode",
+            "owner_principal",
+            "profile",
+            "rules",
+            "context",
+            "subjects"
+          ]
+        },
+        "boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "transport": {
+              "const": "protected_http"
+            },
+            "uid": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "boundary_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "context_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "audit_path": {
+              "type": "string",
+              "pattern": "^/",
+              "minLength": 2
+            },
+            "client": {
+              "type": "string",
+              "pattern": "^/",
+              "minLength": 2
+            },
+            "client_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "transport",
+            "uid",
+            "boundary_ref",
+            "context_digest",
+            "audit_path",
+            "client",
+            "client_sha256"
+          ]
+        },
+        "native": {
+          "$ref": "#/$defs/native"
+        },
+        "connection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "const": "climax.provider-connection/1"
+            },
+            "provider": {
+              "const": "cloudflare_tunnel"
+            },
+            "instance": {
+              "type": "string",
+              "minLength": 1
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^https://[^/?#@]+/.+"
+            },
+            "listen": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "host": {
+                  "const": "127.0.0.1"
+                },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1024,
+                  "maximum": 65535
+                }
+              },
+              "required": [
+                "host",
+                "port"
+              ]
+            },
+            "tunnel_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "schema",
+            "provider",
+            "instance",
+            "generation",
+            "endpoint",
+            "listen",
+            "tunnel_id"
+          ]
+        },
+        "brokers": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 128,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "socket": {
+                "type": "string",
+                "pattern": "^/",
+                "minLength": 2
+              },
+              "uid": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "project_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "host_generation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "broker_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "broker_generation": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "broker_ref",
+                  "broker_generation"
+                ]
+              }
+            },
+            "required": [
+              "socket",
+              "uid",
+              "project_id",
+              "host_generation",
+              "owner"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "authentication",
+        "boundary",
+        "native",
+        "connection",
+        "brokers"
+      ]
+    },
+    "tailscale_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "climax.connection-settings/2"
+        },
+        "authentication": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "const": "climax.authentication-config/2"
+            },
+            "mode": {
+              "const": "single_owner"
+            },
+            "owner_principal": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profile": {
+              "type": "object"
+            },
+            "rules": {
+              "$ref": "#/$defs/rules"
+            },
+            "context": {
+              "$ref": "#/$defs/context"
+            },
+            "subjects": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "local_api": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "socket_path": {
+                  "type": "string",
+                  "pattern": "^/",
+                  "minLength": 2
+                },
+                "owner_uid": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "issuer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "client": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "application": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "max_session_ms": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 300000
+                }
+              },
+              "required": [
+                "socket_path",
+                "owner_uid",
+                "issuer",
+                "client",
+                "application",
+                "max_session_ms"
+              ]
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "schema",
+            "mode",
+            "owner_principal",
+            "profile",
+            "rules",
+            "context",
+            "subjects",
+            "local_api",
+            "nodes"
+          ]
+        },
+        "boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "transport": {
+              "const": "tailnet_direct_tls"
+            },
+            "uid": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "boundary_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "context_digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "audit_path": {
+              "type": "string",
+              "pattern": "^/",
+              "minLength": 2
+            }
+          },
+          "required": [
+            "transport",
+            "uid",
+            "boundary_ref",
+            "context_digest",
+            "audit_path"
+          ]
+        },
+        "native": {
+          "$ref": "#/$defs/native"
+        },
+        "connection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "const": "climax.provider-connection/1"
+            },
+            "provider": {
+              "const": "tailscale"
+            },
+            "instance": {
+              "type": "string",
+              "minLength": 1
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^https://[^/?#@]+/.+"
+            },
+            "listen": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "host": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1024,
+                  "maximum": 65535
+                }
+              },
+              "required": [
+                "host",
+                "port"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "provider",
+            "instance",
+            "generation",
+            "endpoint",
+            "listen"
+          ]
+        },
+        "brokers": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 128,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "socket": {
+                "type": "string",
+                "pattern": "^/",
+                "minLength": 2
+              },
+              "uid": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "project_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "host_generation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "broker_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "broker_generation": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "broker_ref",
+                  "broker_generation"
+                ]
+              }
+            },
+            "required": [
+              "socket",
+              "uid",
+              "project_id",
+              "host_generation",
+              "owner"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "authentication",
+        "boundary",
+        "native",
+        "connection",
+        "brokers"
+      ]
+    },
+    "owner_connection_v4": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "climax.owner-connection/4"
+        },
+        "provider": {
+          "enum": [
+            "cloudflare_tunnel",
+            "tailscale"
+          ]
+        },
+        "connection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "app_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "provider",
+        "connection_id",
+        "generation",
+        "app_id",
+        "boundary_ref",
+        "context_digest"
+      ]
+    }
+  }
+}

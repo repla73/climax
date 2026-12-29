@@ -1,0 +1,9 @@
+{
+  "os": "linux",
+  "arch": "aarch64",
+  "kernel": "6.17.0-1020-oracle",
+  "distro_sha256": "01af466feb100306498c86aa6bad1815e33036019aa34d4362c20f374ea5c829",
+  "libc_path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+  "libc_sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494",
+  "libc": "glibc-2.39"
+}

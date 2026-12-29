@@ -1,0 +1,3011 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:contracts:1",
+  "title": "Climax M01 closed contracts (normative semantic rules in contracts/climax/v1/README.md)",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,127}(?![\\s\\S])",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 262144
+    },
+    "os_text": {
+      "type": "string",
+      "pattern": "^[^\\u0000]*(?![\\s\\S])",
+      "maxLength": 262144
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])",
+      "maxLength": 20
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2})*(?![\\s\\S])",
+      "maxLength": 262144
+    },
+    "uint": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "principal": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "$ref": "#/$defs/id"
+        },
+        "subject": {
+          "$ref": "#/$defs/id"
+        },
+        "tenant": {
+          "$ref": "#/$defs/id"
+        },
+        "project": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "issuer",
+        "subject",
+        "tenant",
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "host"
+            },
+            "host_ref": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "host_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "workspace"
+            },
+            "host_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "workspace_ref": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "host_ref",
+            "workspace_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "principal_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "membership_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "workspace": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "$ref": "#/$defs/id"
+                },
+                "generation": {
+                  "$ref": "#/$defs/generation"
+                },
+                "root_identity": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "ref",
+                "generation",
+                "root_identity"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "run_as": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/id"
+            },
+            "generation": {
+              "$ref": "#/$defs/generation"
+            }
+          },
+          "required": [
+            "ref",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/id"
+            },
+            "generation": {
+              "$ref": "#/$defs/generation"
+            },
+            "policy_digest": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "ref",
+            "generation",
+            "policy_digest"
+          ],
+          "additionalProperties": false
+        },
+        "broker": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/id"
+            },
+            "generation": {
+              "$ref": "#/$defs/generation"
+            }
+          },
+          "required": [
+            "ref",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/generation"
+        }
+      },
+      "required": [
+        "principal",
+        "principal_generation",
+        "membership_generation",
+        "host_ref",
+        "host_generation",
+        "workspace",
+        "run_as",
+        "profile",
+        "broker",
+        "policy_epoch"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "build_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "protocol": {
+          "const": "climax.local/1"
+        },
+        "store_uuid": {
+          "$ref": "#/$defs/id"
+        },
+        "store_generation": {
+          "$ref": "#/$defs/generation"
+        }
+      },
+      "required": [
+        "ref",
+        "generation",
+        "build_digest",
+        "protocol",
+        "store_uuid",
+        "store_generation"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "runtime": {
+          "enum": [
+            "legacy-python",
+            "climax-target"
+          ]
+        },
+        "broker_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "broker_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "store_uuid": {
+          "$ref": "#/$defs/id"
+        },
+        "store_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "runtime",
+        "broker_ref",
+        "broker_generation",
+        "store_uuid",
+        "store_generation",
+        "operation_id"
+      ],
+      "additionalProperties": false
+    },
+    "retry_identity": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-identity/1"
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "namespace": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "request_contract": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "principal",
+        "scope",
+        "namespace",
+        "key",
+        "request_contract"
+      ],
+      "additionalProperties": false
+    },
+    "environment_entry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])",
+              "maxLength": 128
+            },
+            "kind": {
+              "const": "literal"
+            },
+            "value": {
+              "$ref": "#/$defs/os_text"
+            }
+          },
+          "required": [
+            "name",
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])",
+              "maxLength": 128
+            },
+            "kind": {
+              "const": "secret_ref"
+            },
+            "ref": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "name",
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "exec"
+            },
+            "executable": {
+              "$ref": "#/$defs/os_text"
+            },
+            "executable_digest": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "argv": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/os_text"
+              },
+              "minItems": 1,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "kind",
+            "executable",
+            "executable_digest",
+            "argv"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "shell"
+            },
+            "executable": {
+              "$ref": "#/$defs/os_text"
+            },
+            "executable_digest": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "argv_prefix": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/os_text"
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "command": {
+              "$ref": "#/$defs/os_text"
+            },
+            "argv_suffix": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/os_text"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "kind",
+            "executable",
+            "executable_digest",
+            "argv_prefix",
+            "command",
+            "argv_suffix"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "script"
+            },
+            "executable": {
+              "$ref": "#/$defs/os_text"
+            },
+            "executable_digest": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "argv_prefix": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/os_text"
+              },
+              "minItems": 0,
+              "maxItems": 32
+            },
+            "content_hex": {
+              "$ref": "#/$defs/hex"
+            },
+            "content_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "script_handle_role": {
+              "$ref": "#/$defs/id"
+            },
+            "argv_suffix": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/os_text"
+              },
+              "minItems": 0,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "kind",
+            "executable",
+            "executable_digest",
+            "argv_prefix",
+            "content_hex",
+            "content_digest",
+            "script_handle_role",
+            "argv_suffix"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "x-climax-argv-max-items": 256
+    },
+    "invocation": {
+      "type": "object",
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/command"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "sequence": {
+          "enum": [
+            "stop_on_failure",
+            "continue"
+          ]
+        },
+        "cwd": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/os_text"
+            },
+            "root_identity": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "path",
+            "root_identity"
+          ],
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/environment_entry"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "ambient_environment": {
+          "const": false
+        },
+        "stdin": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "none"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "sealed"
+                },
+                "handle_role": {
+                  "$ref": "#/$defs/id"
+                },
+                "content_digest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "size": {
+                  "$ref": "#/$defs/uint"
+                }
+              },
+              "required": [
+                "kind",
+                "handle_role",
+                "content_digest",
+                "size"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "commands",
+        "sequence",
+        "cwd",
+        "environment",
+        "ambient_environment",
+        "stdin"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "cpu_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "memory_bytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "pids": {
+          "$ref": "#/$defs/positive"
+        },
+        "open_files": {
+          "$ref": "#/$defs/positive"
+        },
+        "wall_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "disk_bytes": {
+          "$ref": "#/$defs/positive"
+        },
+        "stdout_bytes": {
+          "$ref": "#/$defs/uint"
+        },
+        "stderr_bytes": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "cpu_ms",
+        "memory_bytes",
+        "pids",
+        "open_files",
+        "wall_ms",
+        "disk_bytes",
+        "stdout_bytes",
+        "stderr_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "lifetime": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "bounded"
+            },
+            "deadline_ms": {
+              "$ref": "#/$defs/positive"
+            }
+          },
+          "required": [
+            "kind",
+            "deadline_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "persistent"
+            },
+            "owner_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "transfer_contract_digest": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "kind",
+            "owner_ref",
+            "transfer_contract_digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "until_revoked"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "bounds": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "const": "general.execute"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "run_as": {
+          "$ref": "#/$defs/id"
+        },
+        "profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "native_privilege": {
+          "enum": [
+            "restricted",
+            "host_user",
+            "scoped_admin",
+            "host_root"
+          ]
+        },
+        "trust": {
+          "enum": [
+            "enforced",
+            "trusted_host"
+          ]
+        },
+        "filesystem": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "network": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "observe",
+              "workspace_mutate",
+              "host_mutate",
+              "external_mutate",
+              "publish",
+              "persistent"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "limits": {
+          "$ref": "#/$defs/limits"
+        },
+        "lifetime": {
+          "$ref": "#/$defs/lifetime"
+        },
+        "required_evidence": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "process_exit",
+              "output",
+              "cleanup",
+              "residue",
+              "publication",
+              "semantic"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "interruption": {
+          "enum": [
+            "cancel_on_revoke",
+            "finish_bounded"
+          ]
+        },
+        "acquisition": {
+          "enum": [
+            "denied",
+            "explicit_scope"
+          ]
+        },
+        "publication": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "sink_ref": {
+                  "$ref": "#/$defs/id"
+                },
+                "expected_generation": {
+                  "$ref": "#/$defs/generation"
+                },
+                "expected_digest": {
+                  "$ref": "#/$defs/digest"
+                },
+                "fence": {
+                  "$ref": "#/$defs/generation"
+                },
+                "contract_digest": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "sink_ref",
+                "expected_generation",
+                "expected_digest",
+                "fence",
+                "contract_digest"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "recovery": {
+          "type": "object",
+          "properties": {
+            "classification": {
+              "enum": [
+                "one_shot",
+                "native_idempotent",
+                "query_before_retry"
+              ]
+            },
+            "native_key": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/id"
+                }
+              ]
+            },
+            "query_contract": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "complete_predicate": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "absent_predicate": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            }
+          },
+          "required": [
+            "classification",
+            "native_key",
+            "query_contract",
+            "complete_predicate",
+            "absent_predicate"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "capability",
+        "scope",
+        "run_as",
+        "profile_digest",
+        "native_privilege",
+        "trust",
+        "filesystem",
+        "network",
+        "secrets",
+        "effects",
+        "limits",
+        "lifetime",
+        "required_evidence",
+        "interruption",
+        "acquisition",
+        "publication",
+        "recovery"
+      ],
+      "additionalProperties": false
+    },
+    "grant": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/id"
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/generation"
+        },
+        "not_before_ms": {
+          "$ref": "#/$defs/uint"
+        },
+        "expires_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/bounds"
+        },
+        "evidence_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "ref",
+        "issuer",
+        "principal",
+        "host_ref",
+        "host_generation",
+        "policy_epoch",
+        "not_before_ms",
+        "expires_ms",
+        "ceiling",
+        "evidence_digest"
+      ],
+      "additionalProperties": false
+    },
+    "authority_snapshot": {
+      "type": "object",
+      "properties": {
+        "membership_mode": {
+          "enum": [
+            "standalone",
+            "coordinated"
+          ]
+        },
+        "membership_authority": {
+          "$ref": "#/$defs/id"
+        },
+        "grant": {
+          "$ref": "#/$defs/grant"
+        },
+        "local_ceiling": {
+          "$ref": "#/$defs/bounds"
+        },
+        "workspace_ceiling": {
+          "$ref": "#/$defs/bounds"
+        },
+        "run_as_ceiling": {
+          "$ref": "#/$defs/bounds"
+        },
+        "approval": {
+          "enum": [
+            "standing",
+            "exact_plan"
+          ]
+        },
+        "approval_evidence_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "delegation_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "max_grant_lifetime_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "max_clock_skew_ms": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "membership_mode",
+        "membership_authority",
+        "grant",
+        "local_ceiling",
+        "workspace_ceiling",
+        "run_as_ceiling",
+        "approval",
+        "approval_evidence_ref",
+        "delegation_ref",
+        "max_grant_lifetime_ms",
+        "max_clock_skew_ms"
+      ],
+      "additionalProperties": false
+    },
+    "public-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.public-request/1"
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "target_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "invocation": {
+          "$ref": "#/$defs/invocation"
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        }
+      },
+      "required": [
+        "schema",
+        "retry",
+        "target_identity",
+        "invocation",
+        "bounds"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "ingress-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.ingress-request/1"
+        },
+        "request_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "auth_evidence_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "route": {
+          "type": "object",
+          "properties": {
+            "host_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "host_generation": {
+              "$ref": "#/$defs/generation"
+            },
+            "ingress_generation": {
+              "$ref": "#/$defs/generation"
+            }
+          },
+          "required": [
+            "host_ref",
+            "host_generation",
+            "ingress_generation"
+          ],
+          "additionalProperties": false
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "request_hex",
+        "auth_evidence_ref",
+        "route",
+        "correlation_id"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.plan/1"
+        },
+        "canonical": {
+          "const": "climax-canonical-json/1"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "request_fingerprint": {
+          "$ref": "#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "invocation": {
+          "$ref": "#/$defs/invocation"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority_snapshot"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "broker": {
+              "$ref": "#/$defs/component"
+            },
+            "supervisor": {
+              "$ref": "#/$defs/component"
+            },
+            "pi": {
+              "$ref": "#/$defs/component"
+            },
+            "helper": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/component"
+                }
+              ]
+            }
+          },
+          "required": [
+            "broker",
+            "supervisor",
+            "pi",
+            "helper"
+          ],
+          "additionalProperties": false
+        },
+        "material_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/id"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "ref",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "created_ms": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "schema",
+        "canonical",
+        "operation_id",
+        "retry",
+        "request_fingerprint",
+        "identity",
+        "invocation",
+        "invocation_digest",
+        "bounds",
+        "authority",
+        "owner",
+        "components",
+        "material_inputs",
+        "created_ms"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.delegation/1"
+        },
+        "issuer": {
+          "$ref": "#/$defs/id"
+        },
+        "audience": {
+          "$ref": "#/$defs/id"
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "membership_epoch": {
+          "$ref": "#/$defs/generation"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/bounds"
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "not_before_ms": {
+          "$ref": "#/$defs/uint"
+        },
+        "expires_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "parent_operation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "child_operation": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "dependencies_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "issuer",
+        "audience",
+        "principal",
+        "host_ref",
+        "host_generation",
+        "membership_epoch",
+        "plan_digest",
+        "ceiling",
+        "nonce",
+        "not_before_ms",
+        "expires_ms",
+        "parent_operation",
+        "child_operation",
+        "evidence_ref",
+        "dependencies_digest"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "t0": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t0/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "retry_slot": {
+          "$ref": "#/$defs/digest"
+        },
+        "request_fingerprint": {
+          "$ref": "#/$defs/digest"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "status": {
+          "const": "reserved"
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "$ref": "#/$defs/id"
+              },
+              "generation": {
+                "$ref": "#/$defs/generation"
+              },
+              "fence": {
+                "$ref": "#/$defs/generation"
+              }
+            },
+            "required": [
+              "resource",
+              "generation",
+              "fence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "retry_slot",
+        "request_fingerprint",
+        "plan_digest",
+        "invocation_digest",
+        "identity",
+        "sequence",
+        "status",
+        "locks"
+      ],
+      "additionalProperties": false
+    },
+    "t1": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t1/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "endpoint": {
+          "$ref": "#/$defs/component"
+        },
+        "not_before_ms": {
+          "$ref": "#/$defs/uint"
+        },
+        "expires_ms": {
+          "$ref": "#/$defs/positive"
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "identity",
+        "attempt_id",
+        "nonce",
+        "endpoint",
+        "not_before_ms",
+        "expires_ms"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "consumption": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.consumption/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "permit_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "endpoint": {
+          "$ref": "#/$defs/component"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "possible_start": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "attempt_id",
+        "permit_digest",
+        "endpoint",
+        "sequence",
+        "possible_start"
+      ],
+      "additionalProperties": false
+    },
+    "facts": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "enum": [
+                "not_started",
+                "possible_start",
+                "started"
+              ]
+            },
+            "exit": {
+              "enum": [
+                "not_applicable",
+                "zero",
+                "nonzero",
+                "signal",
+                "unknown"
+              ]
+            },
+            "output": {
+              "enum": [
+                "proven",
+                "unknown"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "cleanup": {
+              "enum": [
+                "proven",
+                "unknown"
+              ]
+            },
+            "residue": {
+              "enum": [
+                "none",
+                "present",
+                "unknown",
+                "transferred"
+              ]
+            },
+            "publication": {
+              "enum": [
+                "not_applicable",
+                "proven",
+                "failed",
+                "unknown"
+              ]
+            },
+            "semantic": {
+              "enum": [
+                "not_required",
+                "proven",
+                "failed",
+                "unknown"
+              ]
+            },
+            "cancel": {
+              "enum": [
+                "none",
+                "requested",
+                "confirmed"
+              ]
+            },
+            "absence_proof": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "transfer_receipt": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            }
+          },
+          "required": [
+            "start",
+            "exit",
+            "output",
+            "truncated",
+            "cleanup",
+            "residue",
+            "publication",
+            "semantic",
+            "cancel",
+            "absence_proof",
+            "transfer_receipt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "enum": [
+                "not_started",
+                "possible_start",
+                "started"
+              ]
+            },
+            "exit": {
+              "enum": [
+                "not_applicable",
+                "zero",
+                "nonzero",
+                "signal",
+                "unknown"
+              ]
+            },
+            "output": {
+              "enum": [
+                "proven",
+                "unknown"
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "cleanup": {
+              "enum": [
+                "proven",
+                "unknown"
+              ]
+            },
+            "residue": {
+              "enum": [
+                "none",
+                "present",
+                "unknown",
+                "transferred"
+              ]
+            },
+            "publication": {
+              "enum": [
+                "not_applicable",
+                "proven",
+                "failed",
+                "unknown"
+              ]
+            },
+            "semantic": {
+              "enum": [
+                "not_required",
+                "proven",
+                "failed",
+                "unknown"
+              ]
+            },
+            "cancel": {
+              "enum": [
+                "none",
+                "requested",
+                "confirmed"
+              ]
+            },
+            "absence_proof": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "transfer_receipt": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/digest"
+                }
+              ]
+            },
+            "command_exit_codes": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "start",
+            "exit",
+            "output",
+            "truncated",
+            "cleanup",
+            "residue",
+            "publication",
+            "semantic",
+            "cancel",
+            "absence_proof",
+            "transfer_receipt",
+            "command_exit_codes"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.receipt/1"
+        },
+        "writer_role": {
+          "enum": [
+            "supervisor",
+            "helper"
+          ]
+        },
+        "writer": {
+          "$ref": "#/$defs/component"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "consumption_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        },
+        "stdout": {
+          "type": "object",
+          "properties": {
+            "retained_bytes": {
+              "$ref": "#/$defs/uint"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "retained_bytes",
+            "digest"
+          ],
+          "additionalProperties": false
+        },
+        "stderr": {
+          "type": "object",
+          "properties": {
+            "retained_bytes": {
+              "$ref": "#/$defs/uint"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "retained_bytes",
+            "digest"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "writer_role",
+        "writer",
+        "owner",
+        "attempt_id",
+        "plan_digest",
+        "invocation_digest",
+        "consumption_digest",
+        "sequence",
+        "facts",
+        "stdout",
+        "stderr"
+      ],
+      "additionalProperties": false
+    },
+    "t2": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t2/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        },
+        "outcome": {
+          "enum": [
+            "cancelled_not_started",
+            "success",
+            "failure",
+            "outcome_unknown"
+          ]
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "prestart_evidence_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "attempt_id",
+        "receipt_digest",
+        "facts",
+        "outcome",
+        "terminal",
+        "prestart_evidence_digest"
+      ],
+      "additionalProperties": false
+    },
+    "supervisor-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.supervisor-request/1"
+        },
+        "action": {
+          "enum": [
+            "prepare",
+            "start",
+            "status",
+            "cancel",
+            "collect",
+            "destroy"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "permit_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hex"
+            }
+          ]
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "permit_hex",
+        "cursor",
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "helper-authorization": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.helper-authorization/1"
+        },
+        "mechanism": {
+          "const": "general_launch"
+        },
+        "issuer": {
+          "$ref": "#/$defs/component"
+        },
+        "audience": {
+          "$ref": "#/$defs/component"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "permit_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "delegation_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hex"
+            }
+          ]
+        },
+        "approval_evidence_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "expires_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "sealed_handles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/id"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest"
+              },
+              "size": {
+                "$ref": "#/$defs/uint"
+              }
+            },
+            "required": [
+              "role",
+              "digest",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "verification_evidence_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "mechanism",
+        "issuer",
+        "audience",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "permit_hex",
+        "delegation_hex",
+        "approval_evidence_ref",
+        "nonce",
+        "expires_ms",
+        "sealed_handles",
+        "verification_evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "pi-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.pi-request/1"
+        },
+        "action": {
+          "enum": [
+            "execute",
+            "cancel",
+            "collect"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "permit_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hex"
+            }
+          ]
+        },
+        "worker": {
+          "$ref": "#/$defs/component"
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "invocation_hex",
+        "invocation_digest",
+        "permit_hex",
+        "worker",
+        "cursor",
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "pi-update": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.pi-update/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "kind": {
+          "enum": [
+            "progress",
+            "cancel_ack",
+            "result",
+            "collected",
+            "rejected"
+          ]
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "terminal": {
+          "const": false
+        },
+        "action": {
+          "enum": [
+            "execute",
+            "cancel",
+            "collect"
+          ]
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "worker": {
+          "$ref": "#/$defs/component"
+        },
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/output-batch"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "attempt_id",
+        "sequence",
+        "kind",
+        "receipt_digest",
+        "output_digest",
+        "terminal",
+        "action",
+        "request_id",
+        "plan_digest",
+        "cursor",
+        "worker",
+        "output"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "result"
+            },
+            "receipt_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "output_digest": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "progress",
+                "cancel_ack",
+                "collected",
+                "rejected"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ingress-control": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.ingress-control/1"
+        },
+        "action": {
+          "enum": [
+            "status",
+            "cancel",
+            "collect"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "auth_evidence_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "auth_evidence_ref",
+        "request_id",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.projection/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "possible_start",
+            "running",
+            "terminal",
+            "outcome_unknown"
+          ]
+        },
+        "settlement_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "sequence",
+        "state",
+        "settlement_digest",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "coordinator-route": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.coordinator-route/1"
+        },
+        "coordinator_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "membership_epoch": {
+          "$ref": "#/$defs/generation"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "parent_operation": {
+          "$ref": "#/$defs/id"
+        },
+        "child_operation": {
+          "$ref": "#/$defs/id"
+        },
+        "delegation_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "$ref": "#/$defs/owner"
+              },
+              "required_settlement_digest": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "owner",
+              "required_settlement_digest"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema",
+        "coordinator_ref",
+        "membership_epoch",
+        "host_ref",
+        "host_generation",
+        "parent_operation",
+        "child_operation",
+        "delegation_hex",
+        "plan_digest",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/id"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}(?![\\s\\S])",
+          "minLength": 40,
+          "maxLength": 40
+        },
+        "path": {
+          "$ref": "#/$defs/id"
+        },
+        "blob_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "store_uuid": {
+          "$ref": "#/$defs/id"
+        },
+        "store_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/id"
+        },
+        "owner_claim_high_water": {
+          "$ref": "#/$defs/uint"
+        },
+        "operation_high_water": {
+          "$ref": "#/$defs/uint"
+        },
+        "export_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "path",
+        "blob_digest",
+        "store_uuid",
+        "store_generation",
+        "schema_version",
+        "owner_claim_high_water",
+        "operation_high_water",
+        "export_digest"
+      ],
+      "additionalProperties": false
+    },
+    "retry-claim": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-claim/1"
+        },
+        "kind": {
+          "enum": [
+            "local_owner",
+            "foreign_tombstone"
+          ]
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "slot_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "request_fingerprint": {
+          "$ref": "#/$defs/digest"
+        },
+        "original_request_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hex"
+            }
+          ]
+        },
+        "comparison": {
+          "enum": [
+            "exact_bytes",
+            "legacy_digest",
+            "unverifiable"
+          ]
+        },
+        "legacy_digest_domain": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "source_route_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/provenance"
+            }
+          ]
+        },
+        "terminal_projection": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "$ref": "#/$defs/id"
+                },
+                "digest": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "ref",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "runnable": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "retry",
+        "slot_digest",
+        "request_fingerprint",
+        "original_request_hex",
+        "comparison",
+        "legacy_digest_domain",
+        "owner",
+        "source_route_generation",
+        "source",
+        "terminal_projection",
+        "runnable"
+      ],
+      "additionalProperties": false
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.export/1"
+        },
+        "source": {
+          "$ref": "#/$defs/provenance"
+        },
+        "snapshot_method": {
+          "$ref": "#/$defs/id"
+        },
+        "legacy_admission_disabled": {
+          "const": true
+        },
+        "legacy_t1_disabled": {
+          "const": true
+        },
+        "legacy_drain_available": {
+          "type": "boolean"
+        },
+        "owner_claim_count": {
+          "$ref": "#/$defs/uint"
+        },
+        "owner_claims_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "operation_count": {
+          "$ref": "#/$defs/uint"
+        },
+        "operations_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "outstanding": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/owner"
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "secrets_included": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "source",
+        "snapshot_method",
+        "legacy_admission_disabled",
+        "legacy_t1_disabled",
+        "legacy_drain_available",
+        "owner_claim_count",
+        "owner_claims_digest",
+        "operation_count",
+        "operations_digest",
+        "outstanding",
+        "secrets_included"
+      ],
+      "additionalProperties": false
+    },
+    "import": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.import/1"
+        },
+        "source_export_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "target_store_uuid": {
+          "$ref": "#/$defs/id"
+        },
+        "target_store_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "import_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_claim_high_water": {
+          "$ref": "#/$defs/uint"
+        },
+        "installed_claim_high_water": {
+          "$ref": "#/$defs/uint"
+        },
+        "installed_claim_count": {
+          "$ref": "#/$defs/uint"
+        },
+        "installed_claims_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "quarantined_records": {
+          "$ref": "#/$defs/uint"
+        },
+        "disposition": {
+          "const": "fence_only"
+        },
+        "admission_enabled": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "source_export_digest",
+        "target_store_uuid",
+        "target_store_generation",
+        "import_id",
+        "source_claim_high_water",
+        "installed_claim_high_water",
+        "installed_claim_count",
+        "installed_claims_digest",
+        "quarantined_records",
+        "disposition",
+        "admission_enabled"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.error/1"
+        },
+        "code": {
+          "enum": [
+            "bounds_exceeded",
+            "unicode_invalid",
+            "json_invalid",
+            "duplicate_key",
+            "number_forbidden",
+            "canonical_mismatch",
+            "schema_invalid",
+            "unsupported_version",
+            "binding_mismatch",
+            "authority_denied",
+            "stale_identity",
+            "unready",
+            "retry_conflict",
+            "foreign_owner",
+            "retry_unverifiable",
+            "invalid_transition",
+            "outcome_unknown",
+            "quarantined"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "parse",
+            "schema",
+            "bind",
+            "admit",
+            "start",
+            "settle",
+            "migrate"
+          ]
+        },
+        "correlation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "owner": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/owner"
+            }
+          ]
+        },
+        "retry": {
+          "enum": [
+            "do_not_retry",
+            "query_owner",
+            "new_authorization"
+          ]
+        },
+        "detail_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/id"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "code",
+        "stage",
+        "correlation_id",
+        "owner",
+        "retry",
+        "detail_ref"
+      ],
+      "additionalProperties": false
+    },
+    "prestart-evidence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.prestart-evidence/1"
+        },
+        "writer": {
+          "$ref": "#/$defs/component"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "disposition": {
+          "enum": [
+            "preparation_failed",
+            "cancelled_before_start"
+          ]
+        },
+        "reason_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "no_t1_issued": {
+          "type": "boolean"
+        },
+        "dispatch_absent": {
+          "type": "boolean"
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        }
+      },
+      "required": [
+        "schema",
+        "writer",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "disposition",
+        "reason_digest",
+        "no_t1_issued",
+        "dispatch_absent",
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    "output-batch": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "next_cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "stdout_hex": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})*(?![\\s\\S])",
+          "maxLength": 16384
+        },
+        "stderr_hex": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2})*(?![\\s\\S])",
+          "maxLength": 16384
+        },
+        "eof": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cursor",
+        "next_cursor",
+        "stdout_hex",
+        "stderr_hex",
+        "eof"
+      ],
+      "additionalProperties": false
+    },
+    "supervisor-response": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.supervisor-response/1"
+        },
+        "action": {
+          "enum": [
+            "prepare",
+            "start",
+            "status",
+            "cancel",
+            "collect",
+            "destroy"
+          ]
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "writer": {
+          "$ref": "#/$defs/component"
+        },
+        "state": {
+          "enum": [
+            "absent",
+            "prepared",
+            "possible_start",
+            "running",
+            "exited",
+            "destroyed",
+            "unknown"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "prepared",
+            "start_observed",
+            "status",
+            "cancel_requested",
+            "cancel_absent",
+            "collected",
+            "destroyed",
+            "rejected"
+          ]
+        },
+        "evidence_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/output-batch"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/digest"
+            }
+          ]
+        },
+        "terminal": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "owner",
+        "attempt_id",
+        "plan_digest",
+        "cursor",
+        "sequence",
+        "writer",
+        "state",
+        "disposition",
+        "evidence_digest",
+        "receipt_digest",
+        "output",
+        "output_digest",
+        "terminal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/retry_identity"
+    },
+    {
+      "$ref": "#/$defs/public-request"
+    },
+    {
+      "$ref": "#/$defs/ingress-request"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/delegation"
+    },
+    {
+      "$ref": "#/$defs/t0"
+    },
+    {
+      "$ref": "#/$defs/t1"
+    },
+    {
+      "$ref": "#/$defs/consumption"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/t2"
+    },
+    {
+      "$ref": "#/$defs/supervisor-request"
+    },
+    {
+      "$ref": "#/$defs/helper-authorization"
+    },
+    {
+      "$ref": "#/$defs/pi-request"
+    },
+    {
+      "$ref": "#/$defs/pi-update"
+    },
+    {
+      "$ref": "#/$defs/ingress-control"
+    },
+    {
+      "$ref": "#/$defs/projection"
+    },
+    {
+      "$ref": "#/$defs/coordinator-route"
+    },
+    {
+      "$ref": "#/$defs/retry-claim"
+    },
+    {
+      "$ref": "#/$defs/export"
+    },
+    {
+      "$ref": "#/$defs/import"
+    },
+    {
+      "$ref": "#/$defs/error"
+    },
+    {
+      "$ref": "#/$defs/prestart-evidence"
+    },
+    {
+      "$ref": "#/$defs/supervisor-response"
+    }
+  ]
+}

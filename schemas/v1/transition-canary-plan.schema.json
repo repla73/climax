@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/transition-canary-plan.schema.json",
+  "title": "Transition Canary Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "plan_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "phase": {"const": "phase-1"},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "active_project_protection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "main_agent_unchanged": {"const": true},
+        "existing_workflow_authoritative": {"const": true},
+        "runtime_mutation_allowed": {"const": false},
+        "frozen_task_contracts_preserved": {"const": true}
+      },
+      "required": ["main_agent_unchanged", "existing_workflow_authoritative", "runtime_mutation_allowed", "frozen_task_contracts_preserved"]
+    },
+    "canary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+        "role": {"const": "read_only_non_authoritative_canary"},
+        "authoritative": {"const": false},
+        "workspace_isolation_required": {"const": true},
+        "allowed_operations": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9._:/@+-]+$"}},
+        "forbidden_operations": {"type": "array", "minItems": 1, "maxItems": 30, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9._:/@+-]+$"}}
+      },
+      "required": ["agent_id", "role", "authoritative", "workspace_isolation_required", "allowed_operations", "forbidden_operations"]
+    },
+    "stages": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "compatibility_package"},
+        {"const": "fixture_verification"},
+        {"const": "media_agent_canary"},
+        {"const": "shadow_comparison"},
+        {"const": "founder_activation_gate"},
+        {"const": "bounded_main_agent_activation"}
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "smoke_tests": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "test_id": {"type": "string", "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+          "operation": {"type": "string", "minLength": 1, "maxLength": 300},
+          "expected_result": {"type": "string", "minLength": 1, "maxLength": 500},
+          "runtime_mutation_allowed": {"const": false}
+        },
+        "required": ["test_id", "operation", "expected_result", "runtime_mutation_allowed"]
+      }
+    },
+    "promotion_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "semantic_parity_required": {"const": true},
+        "evidence_parity_required": {"const": true},
+        "security_regression_allowed": {"const": false},
+        "active_project_interruption_allowed": {"const": false},
+        "rollback_proof_required": {"const": true},
+        "founder_approval_required": {"const": true}
+      },
+      "required": ["semantic_parity_required", "evidence_parity_required", "security_regression_allowed", "active_project_interruption_allowed", "rollback_proof_required", "founder_approval_required"]
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "retained": {"const": true},
+        "restore_previous_workflow": {"const": true},
+        "trigger_codes": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9._:/@+-]+$"}}
+      },
+      "required": ["retained", "restore_previous_workflow", "trigger_codes"]
+    }
+  },
+  "required": ["schema_version", "plan_id", "phase", "repository", "active_project_protection", "canary", "stages", "smoke_tests", "promotion_gate", "rollback"]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "2025-11-25",
+  "server_name": "arch-gpt-read-only",
+  "server_version": "1.0.0",
+  "endpoint_path": "/mcp",
+  "transport": "streamable_http",
+  "sse_enabled": false,
+  "list_changed": false,
+  "authentication": "required_external_unconfigured",
+  "origin_allowlist_required": true,
+  "deployed": false,
+  "maximum_request_bytes": 1048576,
+  "session_mode": "in_memory_header",
+  "tools_only": true,
+  "tool_names": [
+    "project_get_state",
+    "task_get",
+    "task_list",
+    "execution_get_status",
+    "receipt_get",
+    "review_get_subject",
+    "pr_get_ratification_context",
+    "audit_log_query"
+  ],
+  "implemented_backends": [
+    "project_get_state",
+    "task_get",
+    "receipt_get",
+    "review_get_subject"
+  ],
+  "fail_closed_backends": [
+    "task_list",
+    "execution_get_status",
+    "pr_get_ratification_context",
+    "audit_log_query"
+  ],
+  "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arch-gpt.local/schemas/v1/security-audit-event.schema.json",
+  "title": "CLImax Redacted Security Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "occurred_at", "category", "outcome", "principal_id", "http_method", "path", "status_code", "mcp_method", "correlation_id", "error_code", "request_bytes", "response_bytes", "latency_ms"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "category": {"enum": ["authentication", "authorization", "rate_limit", "mcp_request", "metadata"]},
+    "outcome": {"enum": ["allowed", "denied", "error", "completed"]},
+    "principal_id": {"type": ["string", "null"], "pattern": "^principal:[0-9a-f]{64}$"},
+    "http_method": {"enum": ["GET", "POST", "DELETE", "OPTIONS"]},
+    "path": {"type": "string", "pattern": "^/", "maxLength": 256},
+    "status_code": {"type": "integer", "minimum": 100, "maximum": 599},
+    "mcp_method": {"type": ["string", "null"], "minLength": 1, "maxLength": 128},
+    "correlation_id": {"type": ["string", "null"], "pattern": "^id:[0-9a-f]{64}$"},
+    "error_code": {"type": ["string", "null"], "minLength": 1, "maxLength": 128},
+    "request_bytes": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "response_bytes": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "latency_ms": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+  }
+}

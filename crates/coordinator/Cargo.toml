@@ -1,0 +1,27 @@
+[package]
+license.workspace = true
+name = "climax-coordinator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+climax-contracts.workspace = true
+climax-host-channel.workspace = true
+climax-ipc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite = { workspace = true, features = ["serialize"] }
+sha2.workspace = true
+tokio = { workspace = true, features = ["signal"] }
+rustix = { workspace = true, features = ["time"] }
+aws-lc-rs.workspace = true
+[dev-dependencies]
+climax-broker = { workspace = true, features = ["test-observation", "test-native-integration"] }
+climax-supervisor = { path = "../supervisor" }
+climax-helper = { path = "../helper" }
+rcgen.workspace = true

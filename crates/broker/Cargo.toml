@@ -1,0 +1,37 @@
+[package]
+license.workspace = true
+name = "climax-broker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+climax-helper = { path = "../helper", version = "=0.0.0" }
+climax-macos.workspace = true
+climax-linux.workspace = true
+climax-contracts.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+aws-lc-rs.workspace = true
+url.workspace = true
+climax-ipc.workspace = true
+tokio.workspace = true
+rustix = { workspace = true, features = ["event", "time"] }
+climax-host-channel.workspace = true
+
+[features]
+# Observability only; enabled by the coordinator regression dev-dependency.
+test-observation = ["climax-helper/test-observation"]
+# Non-default integration access to the unchanged native startup exchange.
+# Never selected by the normal packaged build; no CLI or acceptance override.
+test-native-integration = []
+# Dedicated fault-observation fixture only; never selected by normal package builds.
+migration-fault-observation = []
+
+[dev-dependencies]
+rcgen.workspace = true

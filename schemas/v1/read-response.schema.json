@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/read-response.schema.json",
+  "title": "Typed Read Response",
+  "oneOf": [
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/project_get_state.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/task_get.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/task_list.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/execution_get_status.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/receipt_get.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/review_get_subject.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/pr_get_ratification_context.result.schema.json"
+    },
+    {
+      "$ref": "https://github.com/example/project/tree/main/schemas/v1/tools/audit_log_query.result.schema.json"
+    }
+  ]
+}

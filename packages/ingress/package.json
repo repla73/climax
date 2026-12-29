@@ -1,0 +1,45 @@
+{
+  "name": "@climax/ingress",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./native-w1": {
+      "types": "./dist/native-w1.d.ts",
+      "import": "./dist/native-w1.js"
+    },
+    "./native-host": {
+      "types": "./dist/native-host.d.ts",
+      "import": "./dist/native-host.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./host-control": {
+      "types": "./dist/host-control.d.ts",
+      "import": "./dist/host-control.js"
+    },
+    "./identity": {
+      "types": "./dist/identity.d.ts",
+      "import": "./dist/identity.js"
+    },
+    "./native-backend": {
+      "types": "./dist/native-backend.d.ts",
+      "import": "./dist/native-backend.js"
+    }
+  },
+  "dependencies": {
+    "@climax/contracts": "0.0.0",
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "zod": "4.5.4",
+    "jose": "6.2.12",
+    "ajv": "8.20.0"
+  },
+  "scripts": {
+    "test": "node --test test/qualification.mjs",
+    "test:inspection": "tsc -b && node --test test/host-control.test.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { Worker } from 'node:worker_threads';
+import { WASI } from 'node:wasi';
+import { spawnSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+const denied=e=>e.code==='ERR_ACCESS_DENIED';
+assert.throws(()=>new Worker('0',{eval:true}),denied);
+assert.throws(()=>new WASI({version:'preview1'}),denied);
+assert.throws(()=>spawnSync(process.execPath,['-e','0']),denied);
+assert.throws(()=>writeFileSync(process.cwd()+'/node-write','x'),denied);
+assert.throws(()=>process.dlopen({exports:{}},process.cwd()+'/missing.node'),e=>e.code==='ERR_DLOPEN_DISABLED');
+console.log(JSON.stringify({worker_denied:true,wasi_denied:true,child_denied:true,write_denied:true,addon_denied:true}));

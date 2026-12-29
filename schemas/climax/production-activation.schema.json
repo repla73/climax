@@ -1,0 +1,1280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "climax.production-activation/1",
+  "title": "Protected native lifecycle admission, never execution authority",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "root",
+    "release_store",
+    "transaction_id",
+    "epoch",
+    "previous",
+    "mode",
+    "current",
+    "candidate",
+    "fallback",
+    "retained",
+    "requirements",
+    "domains",
+    "qualification",
+    "initialization"
+  ],
+  "properties": {
+    "schema": {
+      "const": "climax.production-activation/1"
+    },
+    "root": {
+      "type": "string",
+      "pattern": "^/[^\\u0000]*$",
+      "minLength": 2
+    },
+    "release_store": {
+      "type": "string",
+      "pattern": "^/[^\\u0000]*$",
+      "minLength": 2
+    },
+    "transaction_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "mode": {
+      "enum": [
+        "active",
+        "recovery_only",
+        "initializing"
+      ]
+    },
+    "current": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "candidate": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fallback": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "retained": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "domains"
+      ],
+      "properties": {
+        "schema": {
+          "const": "climax.recovery-requirements/1"
+        },
+        "domains": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 3,
+          "additionalProperties": false,
+          "properties": {
+            "broker": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "store_format",
+                "history",
+                "enabled_writes",
+                "recovery"
+              ],
+              "properties": {
+                "store_format": {
+                  "type": "string"
+                },
+                "history": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "enabled_writes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "recovery": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                }
+              }
+            },
+            "supervisor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "store_format",
+                "history",
+                "enabled_writes",
+                "recovery"
+              ],
+              "properties": {
+                "store_format": {
+                  "type": "string"
+                },
+                "history": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "enabled_writes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "recovery": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                }
+              }
+            },
+            "authority": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "store_format",
+                "history",
+                "enabled_writes",
+                "recovery"
+              ],
+              "properties": {
+                "store_format": {
+                  "type": "string"
+                },
+                "history": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "enabled_writes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                },
+                "recovery": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9/._-]+$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 3,
+      "additionalProperties": false,
+      "properties": {
+        "broker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "floor"
+          ],
+          "properties": {
+            "owner": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "floor": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "supervisor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "floor"
+          ],
+          "properties": {
+            "owner": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "floor": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owner",
+            "floor"
+          ],
+          "properties": {
+            "owner": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "floor": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "record"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "schema",
+                "candidate",
+                "fallback",
+                "post_expansion",
+                "interrupted_transition"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "climax.release-pair-qualification/1"
+                },
+                "candidate": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "post_expansion": {
+                  "const": "passed"
+                },
+                "interrupted_transition": {
+                  "const": "passed"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "schema",
+                "current",
+                "interrupted_transition"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "climax.single-release-qualification/1"
+                },
+                "current": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "interrupted_transition": {
+                  "const": "passed"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "current",
+                "candidate",
+                "fallback",
+                "artifacts",
+                "checks",
+                "interrupted_transition",
+                "post_expansion",
+                "evidence_sha256"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "climax.native-release-qualification/1"
+                },
+                "current": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "candidate": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "fallback": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  ]
+                },
+                "artifacts": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 2,
+                  "additionalProperties": false,
+                  "patternProperties": {
+                    "^[0-9a-f]{64}$": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "platform",
+                        "build_lock_sha256",
+                        "profile_sha256"
+                      ],
+                      "properties": {
+                        "platform": {
+                          "enum": [
+                            "linux-x86_64-glibc",
+                            "linux-aarch64-glibc"
+                          ]
+                        },
+                        "build_lock_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "profile_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    }
+                  }
+                },
+                "checks": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "clean_install",
+                    "runtime_closure",
+                    "native_owner_continuity",
+                    "fsverity_execution",
+                    "identity_denials",
+                    "concurrency",
+                    "restart",
+                    "interruption_recovery",
+                    "update_transition"
+                  ],
+                  "properties": {
+                    "clean_install": {
+                      "const": "passed"
+                    },
+                    "runtime_closure": {
+                      "const": "passed"
+                    },
+                    "native_owner_continuity": {
+                      "const": "passed"
+                    },
+                    "fsverity_execution": {
+                      "const": "passed"
+                    },
+                    "identity_denials": {
+                      "const": "passed"
+                    },
+                    "concurrency": {
+                      "const": "passed"
+                    },
+                    "restart": {
+                      "const": "passed"
+                    },
+                    "interruption_recovery": {
+                      "const": "passed"
+                    },
+                    "update_transition": {
+                      "const": "passed"
+                    }
+                  }
+                },
+                "interrupted_transition": {
+                  "const": "passed"
+                },
+                "post_expansion": {
+                  "enum": [
+                    "passed",
+                    "not_applicable"
+                  ]
+                },
+                "evidence_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "current",
+                "candidate",
+                "fallback",
+                "platform",
+                "purpose",
+                "result"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "climax.disposable-target-test/1"
+                },
+                "current": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "candidate": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "fallback": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  ]
+                },
+                "platform": {
+                  "enum": [
+                    "linux-x86_64-glibc",
+                    "linux-aarch64-glibc"
+                  ]
+                },
+                "purpose": {
+                  "const": "qualification_in_progress"
+                },
+                "result": {
+                  "const": "not_qualified"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "maxProperties": 0
+            }
+          ]
+        }
+      }
+    },
+    "initialization": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enrollment_sha256",
+            "domains"
+          ],
+          "properties": {
+            "enrollment_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "domains": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "broker",
+                "supervisor"
+              ],
+              "properties": {
+                "broker": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "root",
+                    "floor",
+                    "context_sha256",
+                    "journal",
+                    "root_parent",
+                    "floor_parent",
+                    "journal_parent"
+                  ],
+                  "properties": {
+                    "root": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "floor": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "context_sha256": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      ]
+                    },
+                    "journal": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "root_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "floor_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "journal_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "supervisor": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "root",
+                    "floor",
+                    "context_sha256",
+                    "journal",
+                    "root_parent",
+                    "floor_parent",
+                    "journal_parent"
+                  ],
+                  "properties": {
+                    "root": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "floor": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "context_sha256": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      ]
+                    },
+                    "journal": {
+                      "type": "string",
+                      "pattern": "^/[^\\u0000]*$",
+                      "minLength": 2
+                    },
+                    "root_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "floor_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "journal_parent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "dev",
+                        "ino"
+                      ],
+                      "properties": {
+                        "dev": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ino": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "production",
+        "qualification"
+      ],
+      "default": "production"
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "stage",
+        "units",
+        "features",
+        "cohort_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "climax.deployment-cohort/1"
+        },
+        "stage": {
+          "enum": [
+            "initializing",
+            "management",
+            "execution"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "climax-authority.service",
+              "climax-connections.service",
+              "climax-host.service"
+            ]
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cloudflare",
+              "core",
+              "openai",
+              "tailscale"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 4,
+          "contains": {
+            "const": "core"
+          }
+        },
+        "cohort_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "initializing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "units": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "management"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "units": {
+                "const": [
+                  "climax-authority.service"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "runtime_host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "manifest_sha256",
+        "platform",
+        "contract_sha256",
+        "features",
+        "dependencies",
+        "resolutions",
+        "probes"
+      ],
+      "properties": {
+        "schema": {
+          "const": "climax.linux-runtime-host/1"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "platform": {
+          "enum": [
+            "linux-x86_64-glibc",
+            "linux-aarch64-glibc"
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cloudflare",
+              "core",
+              "openai",
+              "tailscale"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 4,
+          "contains": {
+            "const": "core"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "identity",
+              "aliases"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^/[^\\u0000]*$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "identity": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dev",
+                  "ino",
+                  "uid",
+                  "gid",
+                  "mode",
+                  "bytes",
+                  "mtime_ns",
+                  "ctime_ns"
+                ],
+                "properties": {
+                  "dev": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$"
+                  },
+                  "ino": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$"
+                  },
+                  "uid": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "gid": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "mode": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "mtime_ns": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$"
+                  },
+                  "ctime_ns": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$"
+                  }
+                }
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^/[^\\u0000]*$"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "resolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "image",
+              "needed"
+            ],
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "needed": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "path"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "probes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "command",
+              "image_sha256",
+              "stdout_sha256",
+              "stderr_sha256",
+              "result"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "command": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "image_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "stdout_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "stderr_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "result": {
+                "const": "passed"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "initializing"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "epoch": {
+            "const": 1
+          },
+          "previous": {
+            "type": "null"
+          },
+          "initialization": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "initialization": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fallback": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "qualification": {
+            "properties": {
+              "record": {
+                "properties": {
+                  "schema": {
+                    "enum": [
+                      "climax.single-release-qualification/1",
+                      "climax.native-release-qualification/1",
+                      "climax.disposable-target-test/1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "retained": {
+            "minItems": 2
+          },
+          "qualification": {
+            "properties": {
+              "record": {
+                "properties": {
+                  "schema": {
+                    "enum": [
+                      "climax.release-pair-qualification/1",
+                      "climax.native-release-qualification/1",
+                      "climax.disposable-target-test/1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualification": {
+            "properties": {
+              "record": {
+                "properties": {
+                  "schema": {
+                    "const": "climax.disposable-target-test/1"
+                  }
+                },
+                "required": [
+                  "schema"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "purpose"
+        ],
+        "properties": {
+          "purpose": {
+            "const": "qualification"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "runtime_host"
+        ]
+      },
+      "then": {
+        "required": [
+          "deployment"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualification": {
+            "properties": {
+              "record": {
+                "maxProperties": 0
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "purpose": {
+            "const": "production"
+          }
+        }
+      }
+    }
+  ],
+  "description": "The installation, activation floor and deployment select the exact code, runtime and native owners. Existing qualification evidence remains bound when present."
+}

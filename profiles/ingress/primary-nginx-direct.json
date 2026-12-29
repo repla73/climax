@@ -1,0 +1,32 @@
+{
+  "profile_id": "arch-gpt-p1-06h-b-nginx-v1",
+  "activation_state": "inactive_candidate_only",
+  "hostname": "climax.example.invalid",
+  "resource_path": "/mcp",
+  "protected_resource_paths": [
+    "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/mcp"
+  ],
+  "backend_origin": "http://127.0.0.1:8893",
+  "backend_port": 8893,
+  "site_path": "/etc/nginx/sites-available/arch-gpt",
+  "enable_path": "/etc/nginx/sites-enabled/arch-gpt",
+  "secondary_site_path": "/etc/nginx/sites-available/secondary",
+  "reserved_port_min": 8778,
+  "reserved_port_max": 8878,
+  "certificate_mode": "acme_http_01",
+  "certificate_fullchain": "/etc/letsencrypt/live/climax.example.invalid/fullchain.pem",
+  "certificate_private_key": "/etc/letsencrypt/live/climax.example.invalid/privkey.pem",
+  "acme_challenge_root": "/var/lib/arch-gpt/acme",
+  "public_ports": [
+    80,
+    443
+  ],
+  "maximum_body_bytes": 1048576,
+  "hsts_enabled": false,
+  "service_activation": false,
+  "nginx_installation": false,
+  "nginx_enablement": false,
+  "nginx_reload": false,
+  "firewall_mutation": false
+}

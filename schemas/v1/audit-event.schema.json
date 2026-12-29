@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/audit-event.schema.json",
+  "title": "Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "event_type": {"enum": ["read_request", "read_result", "authorization_received", "authorization_rejected", "dispatch_attempt", "dispatch_disposition", "security_event"]},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "correlation_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "actor_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "repository": {"type": ["string", "null"]},
+    "task_id": {"type": ["string", "null"]},
+    "authorization_id": {"type": ["string", "null"]},
+    "action": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "disposition": {"enum": ["accepted", "rejected", "succeeded", "failed", "duplicate", "blocked"]},
+    "subject_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "redaction_applied": {"type": "boolean"}
+  },
+  "required": ["schema_version", "event_id", "event_type", "timestamp", "correlation_id", "actor_id", "project_id", "repository", "task_id", "authorization_id", "action", "disposition", "subject_sha256", "redaction_applied"]
+}

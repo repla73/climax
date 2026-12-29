@@ -1,0 +1,55 @@
+{
+  "schema": "climax.build-toolchains/1",
+  "rust": "1.98.1",
+  "node": "24.24.0",
+  "npm": "11.21.3",
+  "qualified_bootstrap_target": "aarch64-unknown-linux-gnu",
+  "sources": [
+    "https://static.rust-lang.org/dist/channel-rust-1.98.1.toml",
+    "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt"
+  ],
+  "artifacts": [
+    {
+      "component": "rustc",
+      "version": "1.98.1 (48a229cea 2026-09-01)",
+      "url": "https://static.rust-lang.org/dist/2026-09-03/rustc-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "89fb83041993b48816514815606f53a5264729b8b449671a6b291e6f0ae74f40",
+      "install": "rust-component"
+    },
+    {
+      "component": "cargo",
+      "version": "0.99.0 (797e8a9bc 2026-08-05)",
+      "url": "https://static.rust-lang.org/dist/2026-09-03/cargo-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "c09425a7f300af148c0bdfded0e7d5f1fe7c075b2b9674e8935afa769297b2f6",
+      "install": "rust-component"
+    },
+    {
+      "component": "rust-std",
+      "version": "1.98.1 (48a229cea 2026-09-01)",
+      "url": "https://static.rust-lang.org/dist/2026-09-03/rust-std-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "9bf796a6ec5b004813ebd0b650775a7c6a4f3aae97ad362ae294798dca4f3b23",
+      "install": "rust-component"
+    },
+    {
+      "component": "rustfmt-preview",
+      "version": "1.9.0",
+      "url": "https://static.rust-lang.org/dist/2026-09-03/rustfmt-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "7d4c136278b61096d46ef23019c29acb7ee5a2a1412cbfee5050316110c6fd8c",
+      "install": "rust-component"
+    },
+    {
+      "component": "clippy-preview",
+      "version": "0.1.98",
+      "url": "https://static.rust-lang.org/dist/2026-09-03/clippy-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "396e17c0a669399823d0e59073686a4e5f50b2d41f062f1d3afc9210f9d3553d",
+      "install": "rust-component"
+    },
+    {
+      "component": "node",
+      "version": "24.24.0",
+      "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.xz",
+      "sha256": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31",
+      "install": "node-archive"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/capability-profile.schema.json",
+  "title": "Execution Platform Capability Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "platform_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "adapter_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "capabilities": {"type": "object", "additionalProperties": false, "properties": {"read_status": {"type": "boolean"}, "dispatch_task": {"type": "boolean"}, "cancel_execution": {"type": "boolean"}, "stream_events": {"type": "boolean"}, "retrieve_evidence": {"type": "boolean"}}, "required": ["read_status", "dispatch_task", "cancel_execution", "stream_events", "retrieve_evidence"]},
+    "runtime_authority": {"type": "string", "minLength": 1, "maxLength": 300},
+    "authorization_mode": {"enum": ["none_read_only", "independent_verification_required"]},
+    "manual_fallback": {"type": ["string", "null"], "maxLength": 200}
+  },
+  "required": ["schema_version", "platform_id", "adapter_version", "capabilities", "runtime_authority", "authorization_mode", "manual_fallback"]
+}

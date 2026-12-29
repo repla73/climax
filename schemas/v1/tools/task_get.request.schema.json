@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/tools/task_get.request.schema.json",
+  "title": "Task Get Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "revision_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "task_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "repository",
+    "task_id",
+    "revision_id",
+    "task_commit"
+  ]
+}

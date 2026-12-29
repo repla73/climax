@@ -1,0 +1,17 @@
+[Unit]
+Description=CLImax local native authority
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=90
+User=@OPERATOR_UID@
+Group=@NATIVE_GID@
+ExecStart=@RELEASE@/bin/climax-authority serve @AUTHORITY_ROOT@ @OPERATOR_SOCKET@@PRIMARY_APPLICATION@ @CLOCK_UNCERTAINTY@@AUTHORITY_OPTIONALS@
+Restart=no
+KillMode=control-group
+TimeoutStopSec=45
+SendSIGKILL=yes
+UMask=0077
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

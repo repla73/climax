@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/example/project/tree/main/schemas/v1/tools/climax_execution_submit.request.schema.json",
+  "type":"object","additionalProperties":false,
+  "properties":{
+    "request_id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:/@+-]+$"},
+    "workspace_id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:@+-]+$"},
+    "workspace_generation":{"type":"integer","minimum":1,"maximum":2147483647},
+    "capability_id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:-]+$"},
+    "capability_schema_version":{"type":"integer","minimum":1,"maximum":2147483647},
+    "typed_parameters":{"type":"object","maxProperties":128},
+    "idempotency_key":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[!-~]+$"},
+    "correlation_id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:/@+-]+$"}
+  },
+  "required":["request_id","workspace_id","workspace_generation","capability_id","capability_schema_version","typed_parameters","idempotency_key","correlation_id"]
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:external-capabilities:1",
+  "title": "Private broker-owned effective capability discovery",
+  "description": "Protected external-identity local-client projection only. Each invocation revalidates original bearer evidence and current mapping. No admission grant.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,127}$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        }
+      },
+      "required": [
+        "project_id",
+        "host_ref",
+        "host_generation"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.external-capability-request/1"
+        },
+        "authorization": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 16384,
+          "pattern": "^Bearer [!-~]+$"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        }
+      },
+      "required": [
+        "schema",
+        "authorization",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.external-capability-projection/1"
+        },
+        "authority": {
+          "const": "capability_projection_only"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "read": {
+              "type": "boolean"
+            },
+            "execute": {
+              "type": "boolean"
+            },
+            "control": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "read",
+            "execute",
+            "control"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "authority",
+        "target",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/projection"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=CLImax native host owners
+After=climax-authority.service
+Requires=climax-authority.service
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=180
+User=0
+Group=0
+Delegate=pids
+DelegateSubgroup=manager
+ExecStart=/usr/bin/setpriv --reuid=@HOST_UID@ --regid=@NATIVE_GID@ --init-groups @PYTHON@ -I -B @RELEASE@/host.py run --root @HOST_ROOT@ --hostname @HOSTNAME@ --manifest-sha @RELEASE_SHA@@INITIAL_READY_ARGUMENTS@
+Restart=no
+KillMode=control-group
+TimeoutStopSec=45
+SendSIGKILL=yes
+UMask=0077
+# The separately qualified, exact setuid workload launcher needs this boundary.
+NoNewPrivileges=no
+[Install]
+WantedBy=multi-user.target

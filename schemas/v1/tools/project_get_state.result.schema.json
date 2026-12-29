@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/tools/project_get_state.result.schema.json",
+  "title": "Project Get State Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "current_phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "next_phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "implementation_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "manifest": {
+          "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+        },
+        "program_state": {
+          "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+        }
+      },
+      "required": [
+        "project_id",
+        "repository",
+        "status",
+        "current_phase",
+        "next_phase",
+        "implementation_status",
+        "manifest",
+        "program_state"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 50,
+      "items": {
+        "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+      }
+    },
+    "next_cursor": {
+      "const": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "observed_at",
+    "data",
+    "provenance",
+    "next_cursor"
+  ]
+}

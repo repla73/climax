@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:authentication-config:1",
+  "title": "Climax optional authentication architecture selection contract",
+  "description": "Authentication configuration contract; not consumed by the current runtime. References resolve only inside the existing Climax installation authority. Schema validity is neither identity admission nor readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "owner_principal",
+    "carriers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "climax.authentication-config/1"
+    },
+    "mode": {
+      "enum": [
+        "single_owner",
+        "multi_user"
+      ],
+      "description": "Identity cardinality only; independent of online/bounded_offline authorization mode."
+    },
+    "owner_principal": {
+      "$ref": "#/$defs/id",
+      "description": "Existing principal ID within the configured installation authority; not a grant or provider subject."
+    },
+    "carriers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chatgpt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ownerBinding"
+            },
+            {
+              "$ref": "#/$defs/descopeIdentity"
+            }
+          ]
+        },
+        "tailscale": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/whoisIdentity"
+            },
+            {
+              "$ref": "#/$defs/networkRead"
+            }
+          ]
+        },
+        "cloudflare": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/accessIdentity"
+            },
+            {
+              "$ref": "#/$defs/networkRead"
+            }
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "chatgpt"
+          ],
+          "properties": {
+            "chatgpt": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "required": [
+            "tailscale"
+          ],
+          "properties": {
+            "tailscale": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "required": [
+            "cloudflare"
+          ],
+          "properties": {
+            "cloudflare": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "descope": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "configuration_ref": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "configuration_ref"
+          ]
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,127}(?![\\s\\S])",
+      "$comment": "Require the end of input, not the position before a final newline accepted by $. The assertion is portable to Python and ECMAScript regex engines."
+    },
+    "ownerBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "const": "owner_binding"
+        },
+        "tunnel_id": {
+          "type": "string",
+          "pattern": "^tunnel_(?:[A-Za-z0-9]+|[a-z0-9]{4}_[a-z0-9]{32})(?![\\s\\S])",
+          "maxLength": 128
+        },
+        "app_id": {
+          "$ref": "#/$defs/id"
+        },
+        "boundary_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "identity",
+        "tunnel_id",
+        "app_id",
+        "boundary_ref"
+      ],
+      "description": "Explicit personal ChatGPT connection binding. IDs alone do not authenticate a request; boundary_ref must resolve to an admitted, isolated transport boundary."
+    },
+    "descopeIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "const": "descope"
+        },
+        "mapping_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "identity",
+        "mapping_ref"
+      ]
+    },
+    "whoisIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "const": "whois"
+        },
+        "verification_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "mapping_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "identity",
+        "verification_ref",
+        "mapping_ref"
+      ]
+    },
+    "accessIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "const": "access_jwt"
+        },
+        "verification_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "mapping_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "identity",
+        "verification_ref",
+        "mapping_ref"
+      ]
+    },
+    "networkRead": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "const": "network_only_read"
+        },
+        "boundary_ref": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "identity",
+        "boundary_ref"
+      ],
+      "description": "Explicitly permitted read-only transport boundary; no principal or execution authority. Current Tailscale probe fits this category. Current Cloudflare Access checks must not be removed by selecting it."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "carriers"
+        ],
+        "properties": {
+          "carriers": {
+            "required": [
+              "chatgpt"
+            ],
+            "properties": {
+              "chatgpt": {
+                "type": "object",
+                "required": [
+                  "identity"
+                ],
+                "properties": {
+                  "identity": {
+                    "const": "descope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "descope"
+        ],
+        "properties": {
+          "mode": {
+            "const": "multi_user"
+          },
+          "descope": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "descope": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "multi_user"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "carriers": {
+            "properties": {
+              "chatgpt": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/descopeIdentity"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "profile_version": "1.0.0",
+  "activation_state": "repository_only_unconfigured",
+  "authorization": {
+    "required_scope": "arch-gpt.read",
+    "resource_uri": null,
+    "authorization_servers": []
+  },
+  "limits": {
+    "maximum_request_bytes": 1048576,
+    "maximum_response_bytes": 1048576,
+    "requests_per_window": 60,
+    "window_seconds": 60,
+    "maximum_sessions": 1024,
+    "session_idle_ttl_seconds": 1800,
+    "maximum_runtime_workers": 1
+  },
+  "audit": {
+    "maximum_event_bytes": 8192,
+    "metadata_retention_days": 90,
+    "security_retention_days": 365,
+    "fail_closed": true,
+    "raw_request_bodies": false,
+    "raw_response_bodies": false,
+    "authorization_tokens": false,
+    "raw_prompts": false,
+    "full_transcripts": false,
+    "hash_chain": "sha256"
+  },
+  "private_connectivity": {
+    "provider": "openai_secure_mcp_tunnel",
+    "backend_bind": "127.0.0.1",
+    "service_port": null,
+    "public_ingress": false,
+    "funnel_enabled": false,
+    "nginx_changes": false,
+    "reserved_ports": "8778-8878",
+    "tunnel_configured": false,
+    "deployed": false
+  }
+}

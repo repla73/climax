@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/example/project/tree/main/schemas/v1/tools/climax_workspaces_list.result.schema.json",
+  "type":"object","additionalProperties":false,
+  "properties":{
+    "schema_version":{"const":"1.0"},"request_id":{"type":"string"},"observed_at":{"type":"string","format":"date-time"},
+    "data":{"type":"object","additionalProperties":false,"properties":{"workspaces":{"type":"array","maxItems":1000,"items":{"type":"object","additionalProperties":false,"properties":{"workspace_id":{"type":"string"},"workspace_generation":{"type":"integer"},"workspace_authority_epoch":{"type":"integer"},"role":{"const":"owner"},"shared_writable":{"const":false}},"required":["workspace_id","workspace_generation","workspace_authority_epoch","role","shared_writable"]}}},"required":["workspaces"]}
+  },"required":["schema_version","request_id","observed_at","data"]
+}

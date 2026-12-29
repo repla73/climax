@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools==80.10.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+name = "arch-gpt"
+version = "0.10.0"
+description = "CLImax configuration, execution and access controls"
+requires-python = ">=3.13"
+dependencies = [
+  "click==8.4.2",
+  "cryptography==51.0.1",
+  "h11==0.16.0",
+  "jsonschema==4.26.0",
+  "PyJWT==2.15.1",
+  "PyYAML==6.0.3",
+  "referencing==0.37.0",
+  "uvicorn==0.50.1",
+]
+
+[project.scripts]
+climax-config = "arch_gpt.configuration_cli:main"
+arch-gpt = "arch_gpt.combined_cli:main"
+arch-gpt-ingress = "arch_gpt.ingress:main"
+arch-gpt-direct-server = "arch_gpt.direct_runner:main"
+arch-gpt-activation = "arch_gpt.activation.cli:main"
+arch-gpt-canary-server = "arch_gpt.activation.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"arch_gpt._climax_verity" = ["linux-targets.json"]
+"arch_gpt.native_kernel.pi_driver" = [
+  "driver.mjs",
+  "package.json",
+  "pi-dependency-lock.json",
+]
+
+[tool.setuptools.data-files]
+"share/climax/profiles/activation" = [
+  "profiles/activation/primary-descope-direct.json",
+  "profiles/activation/primary-descope-tunnel.json",
+  "profiles/activation/primary-descope-tunnel-production.json",
+  "profiles/activation/climax-descope-tunnel-second.json",
+  "profiles/activation/climax-descope-tunnel-second-production.json",
+  "profiles/activation/primary-deterministic-execution.json",
+]
+"share/climax/profiles/ingress" = ["profiles/ingress/primary-nginx-direct.json"]
+"share/climax/profiles/mcp" = [
+  "profiles/mcp/read-only.json",
+  "profiles/mcp/deterministic-execution-inactive.json",
+]
+"share/climax/profiles/security" = [
+  "profiles/security/read-only.json",
+  "profiles/security/descope-direct-read-only.json",
+  "profiles/security/descope-tunnel-read-only.json",
+  "profiles/security/descope-tunnel-production-read-only.json",
+  "profiles/security/climax-descope-tunnel-second-read-only.json",
+  "profiles/security/climax-descope-tunnel-second-production-read-only.json",
+]
+"share/climax/schemas/v1" = ["schemas/v1/*.schema.json"]
+"share/climax/schemas/v1/tools" = ["schemas/v1/tools/*.schema.json"]
+
+"share/climax/schemas/climax/v1" = ["schemas/climax/v1/control-read.schema.json", "schemas/climax/v1/linux-separated-workload-profile.json", "schemas/climax/v1/linux-separated-workload-profile.x86_64.json", "schemas/climax/v1/linux-targets.json"]
+"share/climax/schemas/climax" = ["schemas/climax/production-activation.schema.json"]
+
+"share/climax/schemas" = ["schemas/climax-authentication-config.schema.json", "schemas/climax-configuration.schema.json", "schemas/climax-configuration-v3.schema.json"]
+
+"share/climax/packages/ingress/bundle" = ["packages/ingress/bundle/*.mjs", "packages/ingress/bundle/*.json", "packages/ingress/bundle/*.html", "packages/ingress/bundle/node", "packages/ingress/bundle/NODE-LICENSE"]
+"share/climax/packages/ingress/bundle/licenses/@hono-node-server" = ["packages/ingress/bundle/licenses/@hono-node-server/*"]
+"share/climax/packages/ingress/bundle/licenses/@modelcontextprotocol-ext-apps" = ["packages/ingress/bundle/licenses/@modelcontextprotocol-ext-apps/*"]
+"share/climax/packages/ingress/bundle/licenses/@modelcontextprotocol-sdk" = ["packages/ingress/bundle/licenses/@modelcontextprotocol-sdk/*"]
+"share/climax/packages/ingress/bundle/licenses/ajv" = ["packages/ingress/bundle/licenses/ajv/*"]
+"share/climax/packages/ingress/bundle/licenses/ajv-formats" = ["packages/ingress/bundle/licenses/ajv-formats/*"]
+"share/climax/packages/ingress/bundle/licenses/content-type" = ["packages/ingress/bundle/licenses/content-type/*"]
+"share/climax/packages/ingress/bundle/licenses/fast-deep-equal" = ["packages/ingress/bundle/licenses/fast-deep-equal/*"]
+"share/climax/packages/ingress/bundle/licenses/fast-uri" = ["packages/ingress/bundle/licenses/fast-uri/*"]
+"share/climax/packages/ingress/bundle/licenses/hono" = ["packages/ingress/bundle/licenses/hono/*"]
+"share/climax/packages/ingress/bundle/licenses/jose" = ["packages/ingress/bundle/licenses/jose/*"]
+"share/climax/packages/ingress/bundle/licenses/json-schema-traverse" = ["packages/ingress/bundle/licenses/json-schema-traverse/*"]
+"share/climax/packages/ingress/bundle/licenses/zod" = ["packages/ingress/bundle/licenses/zod/*"]
+"share/climax/packages/ingress/bundle/licenses/zod-to-json-schema" = ["packages/ingress/bundle/licenses/zod-to-json-schema/*"]

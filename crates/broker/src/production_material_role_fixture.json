@@ -1,0 +1,361 @@
+[
+  {
+    "executables": [
+      {
+        "material": {
+          "digest": "b1875445b3e26b0518fd30e84c72f00ea2305e3e5cb80fb583cf5a794712af90",
+          "ref": "climax.execution-binding/1/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/executable",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "material": {
+          "digest": "f659cc35a600276cdc290a9bed9185412b0271b41f8c1e34c3fdbc7fa72606d7",
+          "ref": "climax.execution-binding/1/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/interpreter",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "execution_store": {
+      "control": "/fixture-control",
+      "generation": {
+        "candidate_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "compatibility": "fixture",
+        "generation_id": "fixture-generation",
+        "objects": {
+          "executable": {
+            "role": "executable",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "interpreter": {
+            "role": "interpreter",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "schema": "climax.execution-generation/1",
+        "store_id": "fixture-store"
+      },
+      "head_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "physical": {
+        "generation": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "manifest": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "objects": {
+          "executable": {
+            "device": 1,
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          },
+          "interpreter": {
+            "device": 1,
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          }
+        }
+      },
+      "policy": {
+        "control_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "filesystem_profile": "ext4-verity-v1",
+        "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+        "lease_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "root_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "schema": "climax.execution-store/1",
+        "store_id": "fixture-store"
+      },
+      "root": "/fixture-material",
+      "schema": "climax.execution-authority/1",
+      "sequence": 1
+    }
+  },
+  {
+    "executables": [
+      {
+        "material": {
+          "digest": "6fd4a20965aedd85b5adc7e0a9e2c5f84e310ec74938266c791cd8122d9bea17",
+          "ref": "climax.execution-binding/1/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/executable",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "material": {
+          "digest": "91f6821c9cb54cfe8daa9e1b18e1bc526ad1c00e87db209d791aa56d403023d2",
+          "ref": "climax.execution-binding/1/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/interpreter",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "execution_store": {
+      "control": "/fixture-control",
+      "generation": {
+        "candidate_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "compatibility": "fixture",
+        "generation_id": "fixture-generation",
+        "objects": {
+          "executable": {
+            "role": "executable",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "interpreter": {
+            "role": "interpreter",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "schema": "climax.execution-generation/1",
+        "store_id": "fixture-store"
+      },
+      "head_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "physical": {
+        "generation": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "manifest": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "objects": {
+          "executable": {
+            "device": 1,
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          },
+          "interpreter": {
+            "device": 1,
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          }
+        }
+      },
+      "policy": {
+        "control_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "filesystem_profile": "ext4-verity-v1",
+        "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+        "lease_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "object_mode": 365,
+        "root_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "schema": "climax.execution-store/2",
+        "store_id": "fixture-store"
+      },
+      "root": "/fixture-material",
+      "schema": "climax.execution-authority/1",
+      "sequence": 1
+    }
+  },
+  {
+    "executables": [
+      {
+        "material": {
+          "digest": "075c512caedf968defefabd8fb5386de2ad49511264577ceca37d5abfb0b8b09",
+          "ref": "climax.execution-binding/2/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/executable",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "material": {
+          "digest": "eb7eefa99365576b02a03c6e07a6522a6ab85d9286b43f2f39e8883167d89d73",
+          "ref": "climax.execution-binding/2/0"
+        },
+        "path": "/fixture-material/generations/fixture-generation/interpreter",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "execution_store": {
+      "control": "/fixture-control",
+      "generation": {
+        "candidate_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "compatibility": "fixture",
+        "generation_id": "fixture-generation",
+        "objects": {
+          "executable": {
+            "role": "executable",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "interpreter": {
+            "role": "interpreter",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_size": 123,
+            "verity": {
+              "algorithm": "sha256",
+              "block_size": 4096,
+              "salt_hex": "",
+              "version": 1
+            },
+            "verity_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        },
+        "schema": "climax.execution-generation/1",
+        "store_id": "fixture-store"
+      },
+      "head_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "physical": {
+        "generation": {
+          "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "manifest": {
+          "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "objects": {
+          "executable": {
+            "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          },
+          "interpreter": {
+            "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+            "gid": 0,
+            "inode": 2,
+            "mode": 365,
+            "uid": 0
+          }
+        }
+      },
+      "policy": {
+        "control_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "filesystem_profile": "ext4-verity-v1",
+        "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+        "lease_identity": {
+          "device": 1,
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "object_mode": 365,
+        "root_identity": {
+          "filesystem_uuid": "ffffffffffffffffffffffffffffffff",
+          "gid": 0,
+          "inode": 2,
+          "mode": 365,
+          "uid": 0
+        },
+        "schema": "climax.execution-store/3",
+        "store_id": "fixture-store"
+      },
+      "root": "/fixture-material",
+      "schema": "climax.execution-authority/2",
+      "sequence": 1
+    }
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/tools/pr_get_ratification_context.result.schema.json",
+  "title": "PR Get Ratification Context Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "pr_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed",
+            "merged"
+          ]
+        },
+        "mergeable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "base_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "checks": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "status": {
+                "enum": [
+                  "queued",
+                  "in_progress",
+                  "completed"
+                ]
+              },
+              "conclusion": {
+                "enum": [
+                  "success",
+                  "failure",
+                  "neutral",
+                  "cancelled",
+                  "skipped",
+                  "timed_out",
+                  "action_required",
+                  null
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "status",
+              "conclusion"
+            ]
+          }
+        },
+        "review_request": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratification_status": {
+          "enum": [
+            "not_ready",
+            "review_ready",
+            "pass",
+            "revision_required",
+            "blocked"
+          ]
+        }
+      },
+      "required": [
+        "repository",
+        "pr_number",
+        "state",
+        "mergeable",
+        "head_sha",
+        "base_sha",
+        "checks",
+        "review_request",
+        "decision",
+        "ratification_status"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+        "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+      }
+    },
+    "next_cursor": {
+      "const": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "observed_at",
+    "data",
+    "provenance",
+    "next_cursor"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/execution-status.schema.json",
+  "title": "Normalized Execution Status",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "execution_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "platform_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "adapter_version": {"type": "string"},
+    "state": {"enum": ["unknown", "idle", "queued", "running", "blocked", "completed", "failed", "cancelled"]},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "repository": {"type": "string"},
+    "task_id": {"type": ["string", "null"]},
+    "task_commit": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{40}$"}, {"type": "null"}]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "last_transition_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "blocker_code": {"type": ["string", "null"], "maxLength": 100},
+    "evidence": {"type": "array", "maxItems": 20, "items": {"$ref": "evidence-reference.schema.json"}}
+  },
+  "required": ["schema_version", "execution_id", "platform_id", "adapter_version", "state", "project_id", "repository", "task_id", "task_commit", "observed_at", "last_transition_at", "blocker_code", "evidence"]
+}

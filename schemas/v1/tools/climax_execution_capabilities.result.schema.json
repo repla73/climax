@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/example/project/tree/main/schemas/v1/tools/climax_execution_capabilities.result.schema.json",
+  "type":"object","additionalProperties":false,
+  "properties":{
+    "schema_version":{"const":"1.0"},"request_id":{"type":"string"},"observed_at":{"type":"string","format":"date-time"},
+    "data":{"type":"object","additionalProperties":false,"properties":{"capabilities":{"type":"array","maxItems":256,"items":{"type":"object","additionalProperties":false,"properties":{"capability_id":{"type":"string"},"capability_schema_version":{"type":"integer"},"effect_class":{"enum":["read_only","state_changing"]},"replay_class":{"enum":["replay_never","replay_safe_proven"]},"policy_id":{"type":"string"},"policy_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"description":{"type":"string"},"typed_parameters_schema":{"type":"object"}},"required":["capability_id","capability_schema_version","effect_class","replay_class","policy_id","policy_digest","description","typed_parameters_schema"]}}},"required":["capabilities"]}
+  },"required":["schema_version","request_id","observed_at","data"]
+}

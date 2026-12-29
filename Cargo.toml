@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = ["crates/ipc", "crates/contracts", "crates/broker", "crates/coordinator", "crates/host-channel", "crates/supervisor", "crates/helper", "crates/linux", "crates/macos", "crates/updater"]
+
+[workspace.package]
+license = "Apache-2.0"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.98.1"
+publish = false
+
+[workspace.dependencies]
+climax-broker = { path = "crates/broker", version = "=0.0.0" }
+climax-host-channel = { path = "crates/host-channel", version = "=0.0.0" }
+serde = { version = "=1.0.229", default-features = false, features = ["derive", "std"] }
+rustls = { version = "=0.23.44", default-features = false, features = ["std", "aws_lc_rs"] }
+webpki = { package = "rustls-webpki", version = "=0.103.15", default-features = false, features = ["std"] }
+tokio-rustls = { version = "=0.26.5", default-features = false, features = ["aws_lc_rs"] }
+tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+aws-lc-rs = { version = "=1.18.1", default-features = false, features = ["alloc", "prebuilt-nasm"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["std", "sink"] }
+rcgen = { version = "=0.14.10", default-features = false, features = ["crypto", "aws_lc_rs"] }
+climax-macos = { path = "crates/macos", version = "=0.0.0" }
+climax-linux = { path = "crates/linux", version = "=0.0.0" }
+climax-ipc = { path = "crates/ipc", version = "=0.0.0" }
+climax-contracts = { path = "crates/contracts", version = "=0.0.0" }
+serde_json = { version = "=1.0.151", default-features = false, features = ["std"] }
+rusqlite = { version = "=0.40.2", default-features = false, features = ["backup"] }
+tokio = { version = "=1.53.1", default-features = false, features = ["rt", "process", "io-util", "net", "sync", "time", "macros"] }
+rustix = { version = "=1.1.4", default-features = false, features = ["std", "fs", "process", "event", "net"] }
+libc = { version = "=0.2.189", default-features = false }
+sha2 = { version = "=0.11.0", default-features = false }
+tough = { version = "=0.24.0", default-features = false }
+url = { version = "=2.5.8", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# Keep the accepted native qualification optimization explicit for every build,
+# including M15 package provenance. Debug assertions and overflow checks remain on.
+[profile.dev]
+opt-level = 1
+debug-assertions = true
+overflow-checks = true
+
+[profile.test]
+opt-level = 1
+debug-assertions = true
+overflow-checks = true

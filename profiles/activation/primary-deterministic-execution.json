@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "climax-deterministic-execution-inactive-v1",
+  "activation_state": "repository_only_inactive",
+  "enabled_by_default": false,
+  "required_scope": "arch-gpt.execute",
+  "client_binding_claim": "azp",
+  "ingress_id": "climax-execution-primary",
+  "worker_count": 1,
+  "pending_capacity": 8,
+  "network_policy": "deny",
+  "shared_writable_workspaces": false,
+  "pi_n4": false,
+  "generic_shell": false,
+  "arbitrary_argv": false,
+  "arbitrary_host_paths": false,
+  "secret_injection": false
+}

@@ -1,0 +1,359 @@
+{
+  "schema": "climax.direct-native-fixture-vector/1",
+  "public_key": [
+    70,
+    29,
+    41,
+    149,
+    51,
+    59,
+    23,
+    71,
+    1,
+    226,
+    244,
+    22,
+    39,
+    134,
+    251,
+    26,
+    2,
+    142,
+    119,
+    143,
+    139,
+    66,
+    40,
+    86,
+    115,
+    159,
+    160,
+    189,
+    249,
+    220,
+    93,
+    246
+  ],
+  "now_ms": 10000,
+  "request": {
+    "schema": "climax.host-action-request/1",
+    "request_id": "fixture-read",
+    "action": "inventory.read",
+    "target": {
+      "host_ref": "host-a",
+      "host_generation": "3",
+      "broker_ref": "broker-a",
+      "broker_generation": "7"
+    },
+    "resource": {
+      "kind": "host",
+      "host_ref": "host-a",
+      "host_generation": "3",
+      "include_descendants": false
+    },
+    "change": null
+  },
+  "evidence": {
+    "payload": "7b226163746f72223a7b226170706c69636174696f6e223a6e756c6c2c2263726564656e7469616c5f6365696c696e67223a5b226964656e746974792e73656c66222c22696e76656e746f72792e72656164225d2c2263726564656e7469616c5f657870697265735f6d73223a35303030302c226c696e6b223a7b2267656e65726174696f6e223a2231222c226964223a226c6f67696e2d61227d2c226d656d626572736869705f7265766973696f6e223a2231222c227072696e636970616c5f67656e65726174696f6e223a2231222c2270726f66696c65223a7b2267656e65726174696f6e223a2231222c226964223a226e61746976652d6c6f63616c227d2c22736368656d61223a22636c696d61782e61757468656e746963617465642d6163746f722f31222c227375626a656374223a7b22617574686f726974795f6964223a226262626262626262626262626262626262626262626262626262626262626262222c227072696e636970616c5f6964223a226161616161616161616161616161616161616161616161616161616161616161222c22736368656d61223a22636c696d61782e6e61746976652d7375626a6563742f31227d7d2c22657870697265735f6d73223a34303030302c226964223a226161616537343663326232643563396239336365666665303334306464346564222c226973737565645f6d73223a31303030302c226b65795f726566223a2230323664306436353737333063353065653239306234353161373037383237376330366138336164643164343534343737386164646133656137356630633630222c226e6f745f6265666f72655f6d73223a31303030302c22706f6c696379223a7b22617574686f726974795f67656e65726174696f6e223a2231222c22617574686f726974795f6964223a226262626262626262626262626262626262626262626262626262626262626262222c22636f6e74726f6c5f7265766973696f6e223a2231222c22706f6c6963795f646967657374223a2232303862663630643237616365323835393931376265373766313637393635616339653363643932663436613636663761313465303331323066646364623062222c22706f6c6963795f73656d616e74696373223a22636c696d61782e617574686f72697a6174696f6e2f31227d2c2272657175657374223a7b22616374696f6e223a22696e76656e746f72792e72656164222c226368616e6765223a6e756c6c2c22726571756573745f6964223a22666978747572652d72656164222c227265736f75726365223a7b22686f73745f67656e65726174696f6e223a2233222c22686f73745f726566223a22686f73742d61222c22696e636c7564655f64657363656e64616e7473223a66616c73652c226b696e64223a22686f7374227d2c22736368656d61223a22636c696d61782e686f73742d616374696f6e2d726571756573742f31222c22746172676574223a7b2262726f6b65725f67656e65726174696f6e223a2237222c2262726f6b65725f726566223a2262726f6b65722d61222c22686f73745f67656e65726174696f6e223a2233222c22686f73745f726566223a22686f73742d61227d7d2c22726571756573745f646967657374223a2261303036666263373633653261656564353565383362646662363030646332653264396335656234376262333936383965396664316534643431613331343963222c22736368656d61223a22636c696d61782e686f73742d616374696f6e2d617574686f72697a6174696f6e2f31227d",
+    "signature": "60c3cfe429b91fccf9495c1bd57a759c25b515c5d122a5cf9eb2ec9722a6bebef2afeeb7df061863229c4a33fe9b367dc1aca4751d800faa2d8a468d7aaa4a08"
+  },
+  "policy": {
+    "schema": "climax.control-policy/3",
+    "installation": {
+      "authority_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "authority_generation": 1,
+      "control_revision": 1,
+      "initialized": true,
+      "maintenance": false,
+      "issuer_fenced": false,
+      "signing_key": [
+        70,
+        29,
+        41,
+        149,
+        51,
+        59,
+        23,
+        71,
+        1,
+        226,
+        244,
+        22,
+        39,
+        134,
+        251,
+        26,
+        2,
+        142,
+        119,
+        143,
+        139,
+        66,
+        40,
+        86,
+        115,
+        159,
+        160,
+        189,
+        249,
+        220,
+        93,
+        246
+      ],
+      "mode": "online",
+      "offline_window_ms": 1000,
+      "semantics": "climax.authorization/1"
+    },
+    "members": {
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+        "principal": {
+          "schema": "climax.principal/1",
+          "subject": {
+            "schema": "climax.native-subject/1",
+            "authority_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "principal_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "kind": "human",
+          "status": "active",
+          "generation": "1",
+          "display_name": "Native fixture user with no permissions"
+        },
+        "membership": {
+          "schema": "climax.membership/1",
+          "subject": {
+            "schema": "climax.native-subject/1",
+            "authority_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "principal_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "status": "eligible",
+          "revision": "1"
+        }
+      }
+    },
+    "links": {
+      "login-a": {
+        "schema": "climax.login-link/1",
+        "id": "login-a",
+        "subject": {
+          "schema": "climax.native-subject/1",
+          "authority_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "principal_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "generation": "1",
+        "status": "active",
+        "account": {
+          "issuer": "native-local:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "subject": "uid:1001:1"
+        },
+        "profile_ids": [],
+        "context_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "provenance_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    "profiles": {},
+    "access": {
+      "production-read": {
+        "schema": "climax.access-binding/1",
+        "id": "production-read",
+        "subject": {
+          "schema": "climax.native-subject/1",
+          "authority_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "principal_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "revision": "1",
+        "resource": {
+          "kind": "host",
+          "host_ref": "host-a",
+          "host_generation": "3",
+          "include_descendants": false
+        },
+        "actions": [
+          "identity.self",
+          "inventory.read"
+        ],
+        "initiator": "any",
+        "entitlement_ids": [],
+        "assignable_actions": []
+      }
+    },
+    "entitlements": {},
+    "credentials": {},
+    "local_credential_generation": 1
+  },
+  "profiles": [
+    {
+      "identity": {
+        "host_ref": "host-a",
+        "host_generation": "3",
+        "workspace": {
+          "ref": "workspace-a",
+          "generation": "4",
+          "root_identity": "4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+        },
+        "run_as": {
+          "ref": "uid-1001",
+          "generation": "1"
+        },
+        "profile": {
+          "ref": "climax-host-user-verity-v1",
+          "generation": "1",
+          "policy_digest": "c63659089ea860453307db351228c270d3503a95bb579ddfb7042a0ac859c5fa"
+        },
+        "broker": {
+          "ref": "broker-a",
+          "generation": "7"
+        }
+      },
+      "ceiling": {
+        "capability": "general.execute",
+        "scope": {
+          "kind": "workspace",
+          "host_ref": "host-a",
+          "workspace_ref": "workspace-a"
+        },
+        "run_as": "uid-1001",
+        "profile_digest": "c63659089ea860453307db351228c270d3503a95bb579ddfb7042a0ac859c5fa",
+        "native_privilege": "host_user",
+        "trust": "trusted_host",
+        "filesystem": [
+          "workspace-root-a"
+        ],
+        "network": [],
+        "secrets": [],
+        "effects": [
+          "observe"
+        ],
+        "limits": {
+          "cpu_ms": 1000,
+          "memory_bytes": 1000000,
+          "pids": 16,
+          "open_files": 64,
+          "wall_ms": 5000,
+          "disk_bytes": 1000000,
+          "stdout_bytes": 10000,
+          "stderr_bytes": 10000
+        },
+        "lifetime": {
+          "kind": "bounded",
+          "deadline_ms": 610000
+        },
+        "required_evidence": [
+          "cleanup",
+          "output",
+          "process_exit",
+          "residue"
+        ],
+        "interruption": "cancel_on_revoke",
+        "acquisition": "denied",
+        "publication": null,
+        "recovery": {
+          "classification": "one_shot",
+          "native_key": null,
+          "query_contract": null,
+          "complete_predicate": null,
+          "absent_predicate": null
+        }
+      },
+      "workspace_ceiling": {
+        "capability": "general.execute",
+        "scope": {
+          "kind": "workspace",
+          "host_ref": "host-a",
+          "workspace_ref": "workspace-a"
+        },
+        "run_as": "uid-1001",
+        "profile_digest": "c63659089ea860453307db351228c270d3503a95bb579ddfb7042a0ac859c5fa",
+        "native_privilege": "host_user",
+        "trust": "trusted_host",
+        "filesystem": [
+          "workspace-root-a"
+        ],
+        "network": [],
+        "secrets": [],
+        "effects": [
+          "observe"
+        ],
+        "limits": {
+          "cpu_ms": 1000,
+          "memory_bytes": 1000000,
+          "pids": 16,
+          "open_files": 64,
+          "wall_ms": 5000,
+          "disk_bytes": 1000000,
+          "stdout_bytes": 10000,
+          "stderr_bytes": 10000
+        },
+        "lifetime": {
+          "kind": "bounded",
+          "deadline_ms": 610000
+        },
+        "required_evidence": [
+          "cleanup",
+          "output",
+          "process_exit",
+          "residue"
+        ],
+        "interruption": "cancel_on_revoke",
+        "acquisition": "denied",
+        "publication": null,
+        "recovery": {
+          "classification": "one_shot",
+          "native_key": null,
+          "query_contract": null,
+          "complete_predicate": null,
+          "absent_predicate": null
+        }
+      },
+      "run_as_ceiling": {
+        "capability": "general.execute",
+        "scope": {
+          "kind": "workspace",
+          "host_ref": "host-a",
+          "workspace_ref": "workspace-a"
+        },
+        "run_as": "uid-1001",
+        "profile_digest": "c63659089ea860453307db351228c270d3503a95bb579ddfb7042a0ac859c5fa",
+        "native_privilege": "host_user",
+        "trust": "trusted_host",
+        "filesystem": [
+          "workspace-root-a"
+        ],
+        "network": [],
+        "secrets": [],
+        "effects": [
+          "observe"
+        ],
+        "limits": {
+          "cpu_ms": 1000,
+          "memory_bytes": 1000000,
+          "pids": 16,
+          "open_files": 64,
+          "wall_ms": 5000,
+          "disk_bytes": 1000000,
+          "stdout_bytes": 10000,
+          "stderr_bytes": 10000
+        },
+        "lifetime": {
+          "kind": "bounded",
+          "deadline_ms": 610000
+        },
+        "required_evidence": [
+          "cleanup",
+          "output",
+          "process_exit",
+          "residue"
+        ],
+        "interruption": "cancel_on_revoke",
+        "acquisition": "denied",
+        "publication": null,
+        "recovery": {
+          "classification": "one_shot",
+          "native_key": null,
+          "query_contract": null,
+          "complete_predicate": null,
+          "absent_predicate": null
+        }
+      }
+    }
+  ]
+}

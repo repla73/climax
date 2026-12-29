@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "climax-secondary-production-tunnel-v1",
+  "activation_state": "inactive_operator_install_required",
+  "backend": {
+    "bind": "127.0.0.1",
+    "port": 8898,
+    "workers": 1,
+    "public_ingress": false,
+    "nginx_changes": false
+  },
+  "tunnel": {
+    "provider": "openai_secure_mcp_tunnel",
+    "health_bind": "127.0.0.1",
+    "health_port": 8899,
+    "outbound_only": true,
+    "persistent_units": true
+  },
+  "origins": [
+    "https://chatgpt.com",
+    "https://chat.openai.com"
+  ],
+  "authorization": {
+    "required_scope": "climax:read",
+    "algorithms": [
+      "RS256"
+    ],
+    "descope_project_id": "PExampleDestination00000000"
+  },
+  "repository": {
+    "slug": "example/project",
+    "project_id": "arch-gpt"
+  },
+  "boundaries": {
+    "direct_resource_unchanged": true,
+    "secondary_reserved_ports": "8778-8878"
+  },
+  "environment": {
+    "tunnel_id": "ARCH_GPT_TUNNEL_ID",
+    "resource_uri": "ARCH_GPT_TUNNEL_RESOURCE_URI",
+    "authorization_server": "ARCH_GPT_TUNNEL_AUTHORIZATION_SERVER",
+    "jwks_path": "ARCH_GPT_JWKS_PATH",
+    "github_token": "ARCH_GPT_GITHUB_TOKEN",
+    "audit_path": "ARCH_GPT_TUNNEL_AUDIT_PATH",
+    "tunnel_client": "ARCH_GPT_TUNNEL_CLIENT",
+    "tunnel_client_sha256": "ARCH_GPT_TUNNEL_CLIENT_SHA256"
+  }
+}

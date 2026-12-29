@@ -1,0 +1,30 @@
+{
+  "name": "@climax/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "^22.19.0 || ^24.11.0 || ^26.0.0",
+    "npm": "^10.8.0 || ^11.0.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "packages/ingress",
+    "packages/pi-worker",
+    "packages/cloudflare"
+  ],
+  "scripts": {
+    "generate": "node tools/climax/generate-bindings.mjs",
+    "generate:check": "node tools/climax/generate-bindings.mjs --check",
+    "build": "npm run generate:check && tsc -b",
+    "test": "npm run build && node --test packages/ingress/test/host-control.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "ajv": "8.20.0",
+    "typescript": "6.0.3",
+    "esbuild": "0.28.1"
+  }
+}

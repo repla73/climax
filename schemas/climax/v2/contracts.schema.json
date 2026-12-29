@@ -1,0 +1,3896 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:contracts:2",
+  "$defs": {
+    "consumption": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.consumption/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "permit_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "endpoint": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "possible_start": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "attempt_id",
+        "permit_digest",
+        "endpoint",
+        "sequence",
+        "possible_start"
+      ],
+      "additionalProperties": false
+    },
+    "coordinator-route": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.coordinator-route/2"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "parent_operation": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "child_operation": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "delegation_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "$ref": "urn:climax:contracts:1#/$defs/owner"
+              },
+              "settlement_contract": {
+                "enum": [
+                  "climax.t2/1",
+                  "climax.t2/2"
+                ]
+              },
+              "required_settlement_digest": {
+                "$ref": "urn:climax:contracts:1#/$defs/digest"
+              }
+            },
+            "required": [
+              "owner",
+              "settlement_contract",
+              "required_settlement_digest"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema",
+        "policy",
+        "target",
+        "parent_operation",
+        "child_operation",
+        "delegation_hex",
+        "plan_digest",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.delegation/2"
+        },
+        "issuer": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "request_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "entitlement": {
+          "$ref": "#/$defs/execution-entitlement"
+        },
+        "nonce": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        },
+        "parent_operation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "child_operation": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "dependencies_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "issuer",
+        "key_ref",
+        "actor",
+        "target",
+        "plan_digest",
+        "request_digest",
+        "entitlement",
+        "nonce",
+        "validity",
+        "parent_operation",
+        "child_operation",
+        "evidence_ref",
+        "dependencies_digest"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "helper-authorization": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.helper-authorization/2"
+        },
+        "mechanism": {
+          "const": "general_launch"
+        },
+        "issuer": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "audience": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "permit_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "delegation_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        },
+        "approval_evidence_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "nonce": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "expires_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "sealed_handles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "$ref": "urn:climax:contracts:1#/$defs/id"
+              },
+              "digest": {
+                "$ref": "urn:climax:contracts:1#/$defs/digest"
+              },
+              "size": {
+                "$ref": "urn:climax:contracts:1#/$defs/uint"
+              }
+            },
+            "required": [
+              "role",
+              "digest",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "verification_evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "authority_evidence_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "lease_derivation_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "mechanism",
+        "issuer",
+        "audience",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "permit_hex",
+        "delegation_hex",
+        "approval_evidence_ref",
+        "nonce",
+        "expires_ms",
+        "sealed_handles",
+        "verification_evidence_ref",
+        "authority_evidence_hex",
+        "lease_derivation_hex"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "principal_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "host_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "workspace": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "$ref": "urn:climax:contracts:1#/$defs/id"
+                },
+                "generation": {
+                  "$ref": "urn:climax:contracts:1#/$defs/generation"
+                },
+                "root_identity": {
+                  "$ref": "urn:climax:contracts:1#/$defs/digest"
+                }
+              },
+              "required": [
+                "ref",
+                "generation",
+                "root_identity"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "run_as": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "ref",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "policy_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "ref",
+            "generation",
+            "policy_digest"
+          ],
+          "additionalProperties": false
+        },
+        "broker": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "ref",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "policy_epoch": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "membership_revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "authority_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        }
+      },
+      "required": [
+        "principal",
+        "principal_generation",
+        "host_ref",
+        "host_generation",
+        "workspace",
+        "run_as",
+        "profile",
+        "broker",
+        "policy_epoch",
+        "membership_revision",
+        "authority_generation"
+      ],
+      "additionalProperties": false
+    },
+    "ingress-control": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.ingress-control/2"
+        },
+        "action": {
+          "enum": [
+            "status",
+            "cancel",
+            "collect"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "auth_evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "delivery_ack": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "actor": {
+          "$ref": "#/$defs/native-subject"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "auth_evidence_ref",
+        "request_id",
+        "cursor",
+        "actor"
+      ],
+      "additionalProperties": false
+    },
+    "ingress-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.ingress-request/2"
+        },
+        "request_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "auth_evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "route": {
+          "type": "object",
+          "properties": {
+            "host_ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "host_generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "ingress_generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "host_ref",
+            "host_generation",
+            "ingress_generation"
+          ],
+          "additionalProperties": false
+        },
+        "correlation_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "request_hex",
+        "auth_evidence_ref",
+        "route",
+        "correlation_id"
+      ],
+      "additionalProperties": false
+    },
+    "pi-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.pi-request/2"
+        },
+        "action": {
+          "enum": [
+            "execute",
+            "cancel",
+            "collect"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "permit_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        },
+        "worker": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "authority_evidence_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "lease_derivation_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "invocation_hex",
+        "invocation_digest",
+        "permit_hex",
+        "worker",
+        "cursor",
+        "request_id",
+        "authority_evidence_hex",
+        "lease_derivation_hex"
+      ],
+      "additionalProperties": false
+    },
+    "pi-update": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.pi-update/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "kind": {
+          "enum": [
+            "progress",
+            "cancel_ack",
+            "result",
+            "collected",
+            "rejected"
+          ]
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "terminal": {
+          "const": false
+        },
+        "action": {
+          "enum": [
+            "execute",
+            "cancel",
+            "collect"
+          ]
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "worker": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/output-batch"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "attempt_id",
+        "sequence",
+        "kind",
+        "receipt_digest",
+        "output_digest",
+        "terminal",
+        "action",
+        "request_id",
+        "plan_digest",
+        "cursor",
+        "worker",
+        "output"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "result"
+            },
+            "receipt_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            },
+            "output_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "enum": [
+                "progress",
+                "cancel_ack",
+                "collected",
+                "rejected"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.plan/2"
+        },
+        "canonical": {
+          "const": "climax-canonical-json/1"
+        },
+        "operation_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "request_fingerprint": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "invocation": {
+          "$ref": "urn:climax:contracts:1#/$defs/invocation"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "bounds": {
+          "$ref": "urn:climax:contracts:1#/$defs/bounds"
+        },
+        "authority": {
+          "$ref": "#/$defs/authority_snapshot"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "broker": {
+              "$ref": "urn:climax:contracts:1#/$defs/component"
+            },
+            "supervisor": {
+              "$ref": "urn:climax:contracts:1#/$defs/component"
+            },
+            "pi": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:climax:contracts:1#/$defs/component"
+                }
+              ]
+            },
+            "helper": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:climax:contracts:1#/$defs/component"
+                }
+              ]
+            }
+          },
+          "required": [
+            "broker",
+            "supervisor",
+            "pi",
+            "helper"
+          ],
+          "additionalProperties": false
+        },
+        "material_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "urn:climax:contracts:1#/$defs/id"
+              },
+              "digest": {
+                "$ref": "urn:climax:contracts:1#/$defs/digest"
+              }
+            },
+            "required": [
+              "ref",
+              "digest"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "created_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        }
+      },
+      "required": [
+        "schema",
+        "canonical",
+        "operation_id",
+        "retry",
+        "request_fingerprint",
+        "identity",
+        "invocation",
+        "invocation_digest",
+        "bounds",
+        "authority",
+        "owner",
+        "components",
+        "material_inputs",
+        "created_ms"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072,
+      "oneOf": [
+        {
+          "properties": {
+            "components": {
+              "properties": {
+                "pi": {
+                  "$ref": "urn:climax:contracts:1#/$defs/component"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "identity": {
+              "properties": {
+                "profile": {
+                  "properties": {
+                    "ref": {
+                      "enum": [
+                        "climax-host-user-verity-v1",
+                        "climax-separated-workload-verity-v1"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "components": {
+              "properties": {
+                "pi": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "identity": {
+              "properties": {
+                "profile": {
+                  "properties": {
+                    "ref": {
+                      "const": "climax-linux-host-root-verity-v1"
+                    }
+                  }
+                },
+                "workspace": {
+                  "type": "null"
+                },
+                "run_as": {
+                  "properties": {
+                    "ref": {
+                      "const": "uid-0"
+                    }
+                  }
+                }
+              }
+            },
+            "bounds": {
+              "properties": {
+                "native_privilege": {
+                  "const": "host_root"
+                },
+                "trust": {
+                  "const": "trusted_host"
+                },
+                "scope": {
+                  "properties": {
+                    "kind": {
+                      "const": "host"
+                    }
+                  }
+                }
+              }
+            },
+            "components": {
+              "properties": {
+                "pi": {
+                  "type": "null"
+                },
+                "helper": {
+                  "$ref": "urn:climax:contracts:1#/$defs/component"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "prestart-evidence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.prestart-evidence/2"
+        },
+        "writer": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "disposition": {
+          "enum": [
+            "preparation_failed",
+            "cancelled_before_start"
+          ]
+        },
+        "reason_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "no_t1_issued": {
+          "type": "boolean"
+        },
+        "dispatch_absent": {
+          "type": "boolean"
+        },
+        "facts": {
+          "$ref": "urn:climax:contracts:1#/$defs/facts"
+        }
+      },
+      "required": [
+        "schema",
+        "writer",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "disposition",
+        "reason_digest",
+        "no_t1_issued",
+        "dispatch_absent",
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.projection/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "possible_start",
+            "running",
+            "terminal",
+            "outcome_unknown"
+          ]
+        },
+        "settlement_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "sequence",
+        "state",
+        "settlement_digest",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "public-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.public-request/2"
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "target_identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "invocation": {
+          "$ref": "urn:climax:contracts:1#/$defs/invocation"
+        },
+        "bounds": {
+          "$ref": "urn:climax:contracts:1#/$defs/bounds"
+        }
+      },
+      "required": [
+        "schema",
+        "retry",
+        "target_identity",
+        "invocation",
+        "bounds"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.receipt/2"
+        },
+        "writer_role": {
+          "enum": [
+            "supervisor",
+            "helper"
+          ]
+        },
+        "writer": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "consumption_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "facts": {
+          "$ref": "urn:climax:contracts:1#/$defs/facts"
+        },
+        "stdout": {
+          "type": "object",
+          "properties": {
+            "retained_bytes": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "retained_bytes",
+            "digest"
+          ],
+          "additionalProperties": false
+        },
+        "stderr": {
+          "type": "object",
+          "properties": {
+            "retained_bytes": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "retained_bytes",
+            "digest"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "writer_role",
+        "writer",
+        "owner",
+        "attempt_id",
+        "plan_digest",
+        "invocation_digest",
+        "consumption_digest",
+        "sequence",
+        "facts",
+        "stdout",
+        "stderr"
+      ],
+      "additionalProperties": false
+    },
+    "retry-claim": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-claim/2"
+        },
+        "kind": {
+          "enum": [
+            "local_owner",
+            "foreign_tombstone"
+          ]
+        },
+        "retry": {
+          "$ref": "#/$defs/retry_identity"
+        },
+        "slot_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "request_fingerprint": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "original_request_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "comparison": {
+          "const": "exact_bytes"
+        },
+        "legacy_digest_domain": {
+          "const": null
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "source_route_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/provenance"
+            }
+          ]
+        },
+        "terminal_projection": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "$ref": "urn:climax:contracts:1#/$defs/id"
+                },
+                "digest": {
+                  "$ref": "urn:climax:contracts:1#/$defs/digest"
+                }
+              },
+              "required": [
+                "ref",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "runnable": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "retry",
+        "slot_digest",
+        "request_fingerprint",
+        "original_request_hex",
+        "comparison",
+        "legacy_digest_domain",
+        "owner",
+        "source_route_generation",
+        "source",
+        "terminal_projection",
+        "runnable"
+      ],
+      "additionalProperties": false
+    },
+    "retry_identity": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-identity/2"
+        },
+        "principal": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "scope": {
+          "$ref": "urn:climax:contracts:1#/$defs/scope"
+        },
+        "namespace": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "key": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "request_contract": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "principal",
+        "scope",
+        "namespace",
+        "key",
+        "request_contract"
+      ],
+      "additionalProperties": false
+    },
+    "supervisor-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.supervisor-request/2"
+        },
+        "action": {
+          "enum": [
+            "prepare",
+            "start",
+            "status",
+            "cancel",
+            "collect",
+            "destroy"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "permit_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "authority_evidence_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "lease_derivation_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "owner",
+        "attempt_id",
+        "plan_hex",
+        "plan_digest",
+        "permit_hex",
+        "cursor",
+        "request_id",
+        "authority_evidence_hex",
+        "lease_derivation_hex"
+      ],
+      "additionalProperties": false
+    },
+    "supervisor-response": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.supervisor-response/2"
+        },
+        "action": {
+          "enum": [
+            "prepare",
+            "start",
+            "status",
+            "cancel",
+            "collect",
+            "destroy"
+          ]
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "writer": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "state": {
+          "enum": [
+            "absent",
+            "prepared",
+            "possible_start",
+            "running",
+            "exited",
+            "destroyed",
+            "unknown"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "prepared",
+            "start_observed",
+            "status",
+            "cancel_requested",
+            "cancel_absent",
+            "collected",
+            "destroyed",
+            "rejected"
+          ]
+        },
+        "evidence_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/output-batch"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "terminal": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "owner",
+        "attempt_id",
+        "plan_digest",
+        "cursor",
+        "sequence",
+        "writer",
+        "state",
+        "disposition",
+        "evidence_digest",
+        "receipt_digest",
+        "output",
+        "output_digest",
+        "terminal"
+      ],
+      "additionalProperties": false
+    },
+    "t0": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t0/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "retry_slot": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "request_fingerprint": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "status": {
+          "const": "reserved"
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "$ref": "urn:climax:contracts:1#/$defs/id"
+              },
+              "generation": {
+                "$ref": "urn:climax:contracts:1#/$defs/generation"
+              },
+              "fence": {
+                "$ref": "urn:climax:contracts:1#/$defs/generation"
+              }
+            },
+            "required": [
+              "resource",
+              "generation",
+              "fence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "authority_evidence_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "lease_derivation_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "retry_slot",
+        "request_fingerprint",
+        "plan_digest",
+        "invocation_digest",
+        "identity",
+        "sequence",
+        "status",
+        "locks",
+        "authority_evidence_digest",
+        "lease_derivation_digest"
+      ],
+      "additionalProperties": false
+    },
+    "t1": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t1/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "nonce": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "endpoint": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "not_before_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "expires_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "authority_evidence_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "lease_derivation_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "identity",
+        "attempt_id",
+        "nonce",
+        "endpoint",
+        "not_before_ms",
+        "expires_ms",
+        "authority_evidence_digest",
+        "lease_derivation_digest"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "t2": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t2/2"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "t0_sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "receipt_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "facts": {
+          "$ref": "urn:climax:contracts:1#/$defs/facts"
+        },
+        "outcome": {
+          "enum": [
+            "cancelled_not_started",
+            "success",
+            "failure",
+            "outcome_unknown"
+          ]
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "prestart_evidence_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "t0_sequence",
+        "sequence",
+        "plan_digest",
+        "invocation_digest",
+        "attempt_id",
+        "receipt_digest",
+        "facts",
+        "outcome",
+        "terminal",
+        "prestart_evidence_digest"
+      ],
+      "additionalProperties": false
+    },
+    "native-id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}(?![\\s\\S])",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "native-subject": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.native-subject/1"
+        },
+        "authority_id": {
+          "$ref": "#/$defs/native-id"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/native-id"
+        }
+      },
+      "required": [
+        "schema",
+        "authority_id",
+        "principal_id"
+      ],
+      "additionalProperties": false
+    },
+    "principal": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.principal/1"
+        },
+        "subject": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "kind": {
+          "enum": [
+            "human",
+            "service"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "retired"
+          ]
+        },
+        "generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "display_name": {
+          "$ref": "urn:climax:contracts:1#/$defs/text"
+        }
+      },
+      "required": [
+        "schema",
+        "subject",
+        "kind",
+        "status",
+        "generation",
+        "display_name"
+      ],
+      "additionalProperties": false
+    },
+    "membership": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.membership/1"
+        },
+        "subject": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "status": {
+          "enum": [
+            "eligible",
+            "suspended",
+            "retired"
+          ]
+        },
+        "revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        }
+      },
+      "required": [
+        "schema",
+        "subject",
+        "status",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "enum": [
+        "identity.self",
+        "inventory.read",
+        "files.read",
+        "files.write",
+        "operation.read",
+        "operation.output.read",
+        "execution.submit",
+        "operation.cancel",
+        "users.manage",
+        "access.assign",
+        "policy.manage",
+        "hosts.enroll",
+        "host.policy.manage"
+      ]
+    },
+    "policy-identity": {
+      "type": "object",
+      "properties": {
+        "authority_id": {
+          "$ref": "#/$defs/native-id"
+        },
+        "authority_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "control_revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "policy_semantics": {
+          "const": "climax.authorization/1"
+        },
+        "policy_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        }
+      },
+      "required": [
+        "authority_id",
+        "authority_generation",
+        "control_revision",
+        "policy_semantics",
+        "policy_digest"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "host_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "broker_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "broker_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        }
+      },
+      "required": [
+        "host_ref",
+        "host_generation",
+        "broker_ref",
+        "broker_generation"
+      ],
+      "additionalProperties": false
+    },
+    "resource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "installation"
+            },
+            "authority_id": {
+              "$ref": "#/$defs/native-id"
+            }
+          },
+          "required": [
+            "kind",
+            "authority_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "host"
+            },
+            "host_ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "host_generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "include_descendants": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "host_ref",
+            "host_generation",
+            "include_descendants"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "workspace"
+            },
+            "host_ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "host_generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "workspace_ref": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "workspace_generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "kind",
+            "host_ref",
+            "host_generation",
+            "workspace_ref",
+            "workspace_generation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "operation"
+            },
+            "owner": {
+              "$ref": "urn:climax:contracts:1#/$defs/owner"
+            }
+          },
+          "required": [
+            "kind",
+            "owner"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.authenticated-actor/1"
+        },
+        "subject": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "principal_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "membership_revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "link": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "id",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "generation": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            }
+          },
+          "required": [
+            "id",
+            "generation"
+          ],
+          "additionalProperties": false
+        },
+        "application": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "urn:climax:contracts:1#/$defs/id"
+                },
+                "session_ref": {
+                  "$ref": "urn:climax:contracts:1#/$defs/id"
+                },
+                "generation": {
+                  "$ref": "urn:climax:contracts:1#/$defs/generation"
+                }
+              },
+              "required": [
+                "id",
+                "session_ref",
+                "generation"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "credential_ceiling": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 0,
+          "maxItems": 13,
+          "uniqueItems": true
+        },
+        "credential_expires_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        }
+      },
+      "required": [
+        "schema",
+        "subject",
+        "principal_generation",
+        "membership_revision",
+        "link",
+        "profile",
+        "application",
+        "credential_ceiling",
+        "credential_expires_ms"
+      ],
+      "additionalProperties": false
+    },
+    "execution-entitlement": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.execution-entitlement/1"
+            },
+            "id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "subject": {
+              "$ref": "#/$defs/native-subject"
+            },
+            "revision": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "resource": {
+              "$ref": "#/$defs/resource"
+            },
+            "bounds": {
+              "$ref": "urn:climax:contracts:1#/$defs/bounds"
+            },
+            "approval": {
+              "enum": [
+                "standing",
+                "exact_plan"
+              ]
+            },
+            "not_before_ms": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "expires_ms": {
+              "$ref": "urn:climax:contracts:1#/$defs/positive"
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "subject",
+            "revision",
+            "target",
+            "resource",
+            "bounds",
+            "approval",
+            "not_before_ms",
+            "expires_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.execution-entitlement/2"
+            },
+            "id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "subject": {
+              "$ref": "#/$defs/native-subject"
+            },
+            "revision": {
+              "$ref": "urn:climax:contracts:1#/$defs/generation"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "resource": {
+              "$ref": "#/$defs/resource"
+            },
+            "bounds": {
+              "$ref": "urn:climax:contracts:1#/$defs/bounds"
+            },
+            "approval": {
+              "enum": [
+                "standing",
+                "exact_plan"
+              ]
+            },
+            "not_before_ms": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "validity": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "until_revoked"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "expires_at"
+                    },
+                    "expires_ms": {
+                      "$ref": "urn:climax:contracts:1#/$defs/positive"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "expires_ms"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "subject",
+            "revision",
+            "target",
+            "resource",
+            "bounds",
+            "approval",
+            "not_before_ms",
+            "validity"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "access-binding": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.access-binding/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "subject": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "resource": {
+          "$ref": "#/$defs/resource"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 1,
+          "maxItems": 13,
+          "uniqueItems": true
+        },
+        "initiator": {
+          "enum": [
+            "any",
+            "self"
+          ]
+        },
+        "entitlement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "assignable_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 0,
+          "maxItems": 13,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "subject",
+        "revision",
+        "resource",
+        "actions",
+        "initiator",
+        "entitlement_ids",
+        "assignable_actions"
+      ],
+      "additionalProperties": false
+    },
+    "authority_snapshot": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "entitlement": {
+          "$ref": "#/$defs/execution-entitlement"
+        },
+        "local_ceiling": {
+          "$ref": "urn:climax:contracts:1#/$defs/bounds"
+        },
+        "workspace_ceiling": {
+          "$ref": "urn:climax:contracts:1#/$defs/bounds"
+        },
+        "run_as_ceiling": {
+          "$ref": "urn:climax:contracts:1#/$defs/bounds"
+        },
+        "approval_evidence_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "delegation_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "evidence_kind": {
+          "enum": [
+            "online",
+            "bounded_offline"
+          ]
+        },
+        "evidence_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "max_authority_lifetime_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "max_clock_skew_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        }
+      },
+      "required": [
+        "policy",
+        "actor",
+        "entitlement",
+        "local_ceiling",
+        "workspace_ceiling",
+        "run_as_ceiling",
+        "approval_evidence_ref",
+        "delegation_ref",
+        "evidence_kind",
+        "evidence_id",
+        "max_authority_lifetime_ms",
+        "max_clock_skew_ms"
+      ],
+      "additionalProperties": false
+    },
+    "request-binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "request"
+            },
+            "request_contract": {
+              "const": "climax.public-request/2"
+            },
+            "request_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "kind",
+            "request_contract",
+            "request_digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "plan"
+            },
+            "request_contract": {
+              "const": "climax.public-request/2"
+            },
+            "request_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            },
+            "plan_contract": {
+              "const": "climax.plan/2"
+            },
+            "plan_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "kind",
+            "request_contract",
+            "request_digest",
+            "plan_contract",
+            "plan_digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "control"
+            },
+            "request_contract": {
+              "const": "climax.ingress-control/2"
+            },
+            "request_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            },
+            "owner": {
+              "$ref": "urn:climax:contracts:1#/$defs/owner"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "delivery_ack": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            },
+            "cursor": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            }
+          },
+          "required": [
+            "kind",
+            "request_contract",
+            "request_digest",
+            "owner",
+            "request_id",
+            "cursor"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "issued_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "not_before_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "expires_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        }
+      },
+      "required": [
+        "issued_ms",
+        "not_before_ms",
+        "expires_ms"
+      ],
+      "additionalProperties": false
+    },
+    "online-authorization": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.online-authorization/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "resource": {
+          "$ref": "#/$defs/resource"
+        },
+        "binding": {
+          "$ref": "#/$defs/request-binding"
+        },
+        "entitlement": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/execution-entitlement"
+            }
+          ]
+        },
+        "approval": {
+          "enum": [
+            "standing",
+            "exact_plan",
+            "not_applicable"
+          ]
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "key_ref",
+        "policy",
+        "actor",
+        "target",
+        "action",
+        "resource",
+        "binding",
+        "entitlement",
+        "approval",
+        "validity"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "identity-attestation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.identity-attestation/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        },
+        "offline_window_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 86400000
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "key_ref",
+        "policy",
+        "actor",
+        "target",
+        "validity",
+        "offline_window_ms"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "policy-projection": {
+      "type": "object",
+      "properties": {
+        "principals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/principal"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "memberships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/membership"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/access-binding"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "entitlements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/execution-entitlement"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/login-link"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provider-profile"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "principals",
+        "memberships",
+        "access",
+        "entitlements",
+        "links",
+        "profiles"
+      ],
+      "additionalProperties": false
+    },
+    "policy-lease": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.policy-lease/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "mode": {
+          "const": "bounded_offline"
+        },
+        "offline_window_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 86400000
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        },
+        "host_relationship_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "host_ceiling_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "projection_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "projection": {
+          "$ref": "#/$defs/policy-projection"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "key_ref",
+        "policy",
+        "target",
+        "mode",
+        "offline_window_ms",
+        "validity",
+        "host_relationship_digest",
+        "host_ceiling_digest",
+        "projection_digest",
+        "projection"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "lease-derivation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.lease-derivation/1"
+        },
+        "lease_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "lease_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "actor": {
+          "$ref": "#/$defs/actor"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "binding": {
+          "$ref": "#/$defs/request-binding"
+        },
+        "entitlement": {
+          "$ref": "#/$defs/execution-entitlement"
+        }
+      },
+      "required": [
+        "schema",
+        "lease_id",
+        "lease_digest",
+        "policy",
+        "actor",
+        "target",
+        "binding",
+        "entitlement"
+      ],
+      "additionalProperties": false
+    },
+    "signed-evidence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.signed-evidence/1"
+        },
+        "kind": {
+          "enum": [
+            "online-authorization",
+            "identity-attestation",
+            "policy-lease",
+            "delegation",
+            "m12-delegated-route",
+            "m12-host-evidence"
+          ]
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "payload_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "signature_hex": {
+          "type": "string",
+          "minLength": 128,
+          "maxLength": 128,
+          "pattern": "^([0-9a-f]{2})*(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "key_ref",
+        "payload_hex",
+        "signature_hex"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "legacy-principal-link": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.legacy-principal-link/1"
+        },
+        "native": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "legacy": {
+          "$ref": "urn:climax:contracts:1#/$defs/principal"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+            },
+            "path": {
+              "$ref": "urn:climax:contracts:1#/$defs/text"
+            },
+            "raw_digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "repository",
+            "commit",
+            "path",
+            "raw_digest"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "native",
+        "legacy",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "retry-fence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-fence/1"
+        },
+        "links_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "claims_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "coverage": {
+          "const": "complete"
+        }
+      },
+      "required": [
+        "schema",
+        "links_digest",
+        "claims_digest",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "retry-slot": {
+      "type": "object",
+      "properties": {
+        "principal": {
+          "type": "object",
+          "properties": {
+            "authority_id": {
+              "$ref": "#/$defs/native-id"
+            },
+            "principal_id": {
+              "$ref": "#/$defs/native-id"
+            }
+          },
+          "required": [
+            "authority_id",
+            "principal_id"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "$ref": "urn:climax:contracts:1#/$defs/scope"
+        },
+        "namespace": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "key": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "principal",
+        "scope",
+        "namespace",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "local-call": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.local-call/2"
+        },
+        "sender": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "recipient": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "t0_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "request_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "stdin_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        }
+      },
+      "required": [
+        "schema",
+        "sender",
+        "recipient",
+        "t0_hex",
+        "request_hex",
+        "stdin_hex"
+      ],
+      "additionalProperties": false
+    },
+    "local-reply": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.local-reply/2"
+        },
+        "sender": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "recipient": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "request_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "floor": {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "digest": {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          },
+          "required": [
+            "sequence",
+            "digest"
+          ],
+          "additionalProperties": false
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/supervisor-response"
+            },
+            {
+              "$ref": "#/$defs/local-fence"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "sender",
+        "recipient",
+        "request_digest",
+        "error",
+        "floor",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "local-fence-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.local-fence-request/2"
+        },
+        "sender": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "recipient": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "kind": {
+          "enum": [
+            "retry",
+            "prestart"
+          ]
+        },
+        "plan_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "t0_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        },
+        "permit_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        },
+        "attempt_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "disposition": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "preparation_failed",
+                "cancelled_before_start"
+              ]
+            }
+          ]
+        },
+        "reason_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "query_contract": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "absent_predicate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "sender",
+        "recipient",
+        "kind",
+        "plan_hex",
+        "t0_hex",
+        "permit_hex",
+        "attempt_id",
+        "disposition",
+        "reason_digest",
+        "query_contract",
+        "absent_predicate"
+      ],
+      "additionalProperties": false
+    },
+    "local-fence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.local-fence/2"
+        },
+        "request": {
+          "$ref": "#/$defs/local-fence-request"
+        },
+        "writer": {
+          "$ref": "urn:climax:contracts:1#/$defs/component"
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "t0_sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "sequence": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "observed_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "no_consumption": {
+          "const": true
+        },
+        "dispatch_fenced": {
+          "const": true
+        },
+        "cleanup": {
+          "const": "proven"
+        },
+        "residue": {
+          "const": "none"
+        }
+      },
+      "required": [
+        "schema",
+        "request",
+        "writer",
+        "owner",
+        "plan_digest",
+        "t0_sequence",
+        "sequence",
+        "observed_ms",
+        "no_consumption",
+        "dispatch_fenced",
+        "cleanup",
+        "residue"
+      ],
+      "additionalProperties": false
+    },
+    "host-control-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.host-control-request/2"
+        },
+        "action": {
+          "enum": [
+            "submit",
+            "cancel",
+            "status",
+            "collect",
+            "receipt"
+          ]
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/target"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_hex": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            }
+          ]
+        },
+        "owner": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/owner"
+            }
+          ]
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "auth_evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "target",
+        "request_hex",
+        "owner",
+        "attempt_id",
+        "cursor",
+        "auth_evidence_ref"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "action": {
+              "const": "submit"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "request_hex": {
+              "$ref": "urn:climax:contracts:1#/$defs/hex"
+            },
+            "owner": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "enum": [
+                "cancel",
+                "status",
+                "collect",
+                "receipt"
+              ]
+            },
+            "target": {
+              "type": "null"
+            },
+            "request_hex": {
+              "type": "null"
+            },
+            "owner": {
+              "$ref": "urn:climax:contracts:1#/$defs/owner"
+            }
+          }
+        }
+      ]
+    },
+    "control-inspection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.control-inspection/2"
+        },
+        "view": {
+          "enum": [
+            "summary",
+            "evidence",
+            "receipt",
+            "collection"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "auth_evidence_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "actor": {
+          "$ref": "#/$defs/native-subject"
+        }
+      },
+      "required": [
+        "schema",
+        "view",
+        "owner",
+        "attempt_id",
+        "auth_evidence_ref",
+        "request_id",
+        "cursor",
+        "actor"
+      ],
+      "additionalProperties": false
+    },
+    "control-inspection-result": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.control-inspection-result/2"
+        },
+        "view": {
+          "enum": [
+            "summary",
+            "evidence",
+            "receipt",
+            "collection"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "projection": {
+          "$ref": "#/$defs/projection"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "t0": {
+          "$ref": "#/$defs/t0"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          ]
+        },
+        "t1": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/t1"
+            }
+          ]
+        },
+        "consumption": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/consumption"
+            }
+          ]
+        },
+        "receipt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/receipt"
+            }
+          ]
+        },
+        "prestart": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/prestart-evidence"
+            }
+          ]
+        },
+        "settlement": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/t2"
+            }
+          ]
+        },
+        "output": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/output-batch"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:climax:contracts:1#/$defs/digest"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        },
+        "approval": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not_required",
+                "satisfied"
+              ]
+            },
+            "entitlement_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "approval_evidence_ref": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:climax:contracts:1#/$defs/id"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "entitlement_id",
+            "approval_evidence_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "view",
+        "owner",
+        "target",
+        "projection",
+        "plan_digest",
+        "invocation_digest",
+        "t0",
+        "attempt_id",
+        "t1",
+        "consumption",
+        "receipt",
+        "prestart",
+        "settlement",
+        "output",
+        "output_digest",
+        "authoritative",
+        "approval"
+      ],
+      "additionalProperties": false
+    },
+    "acknowledgement": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.acknowledgement/1"
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "action": {
+          "enum": [
+            "submit",
+            "cancel"
+          ]
+        },
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "request_id",
+        "action",
+        "owner",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "host-control-response": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.host-control-response/2"
+        },
+        "action": {
+          "enum": [
+            "submit",
+            "cancel",
+            "status",
+            "collect",
+            "receipt"
+          ]
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "acknowledgement": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/acknowledgement"
+            }
+          ]
+        },
+        "projection": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/projection"
+            }
+          ]
+        },
+        "inspection": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/control-inspection-result"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "target",
+        "acknowledgement",
+        "projection",
+        "inspection",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "m12-delegated-route": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.m12-delegated-route/2"
+        },
+        "session": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "channel_binding": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "route": {
+          "$ref": "#/$defs/coordinator-route"
+        }
+      },
+      "required": [
+        "schema",
+        "session",
+        "channel_binding",
+        "policy",
+        "target",
+        "key_ref",
+        "route"
+      ],
+      "additionalProperties": false
+    },
+    "m12-host-evidence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.m12-host-evidence/2"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "key_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "cursor": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "child": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "plan_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "t2_hex": {
+          "$ref": "urn:climax:contracts:1#/$defs/hex"
+        }
+      },
+      "required": [
+        "schema",
+        "target",
+        "key_ref",
+        "cursor",
+        "child",
+        "plan_digest",
+        "t2_hex"
+      ],
+      "additionalProperties": false
+    },
+    "host-enrollment": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.host-enrollment/3"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy-identity"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "local_ceiling_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "legacy_bootstrap": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "schema": {
+                  "enum": [
+                    "climax.host-enrollment/1",
+                    "climax.host-enrollment/2"
+                  ]
+                },
+                "raw_digest": {
+                  "$ref": "urn:climax:contracts:1#/$defs/digest"
+                }
+              },
+              "required": [
+                "schema",
+                "raw_digest"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "online",
+            "bounded_offline"
+          ]
+        },
+        "supported_contracts": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "policy",
+        "target",
+        "local_ceiling_digest",
+        "legacy_bootstrap",
+        "mode",
+        "supported_contracts"
+      ],
+      "additionalProperties": false,
+      "x-climax-canonical-max-bytes": 131072
+    },
+    "login-link": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.login-link/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "subject": {
+          "$ref": "#/$defs/native-subject"
+        },
+        "generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "revoked"
+          ]
+        },
+        "account": {
+          "type": "object",
+          "properties": {
+            "issuer": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "subject": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          },
+          "required": [
+            "issuer",
+            "subject"
+          ],
+          "additionalProperties": false
+        },
+        "profile_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "context_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "provenance_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "subject",
+        "generation",
+        "status",
+        "account",
+        "profile_ids",
+        "context_digest",
+        "provenance_digest"
+      ],
+      "additionalProperties": false
+    },
+    "provider-profile": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.provider-profile/1"
+        },
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        },
+        "mechanism": {
+          "enum": [
+            "oidc",
+            "access",
+            "native_local"
+          ]
+        },
+        "token_type": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "audiences": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "required_context_digest": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "public_keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "urn:climax:contracts:1#/$defs/id"
+              },
+              "algorithm": {
+                "enum": [
+                  "Ed25519",
+                  "RS256",
+                  "ES256"
+                ]
+              },
+              "encoding": {
+                "const": "spki-der"
+              },
+              "key_hex": {
+                "$ref": "urn:climax:contracts:1#/$defs/hex"
+              }
+            },
+            "required": [
+              "id",
+              "algorithm",
+              "encoding",
+              "key_hex"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "credential_ceiling": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "minItems": 0,
+          "maxItems": 13,
+          "uniqueItems": true
+        },
+        "max_lifetime_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "verification_expires_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "frontend_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:climax:contracts:1#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "provenance": {
+          "enum": [
+            "local_bootstrap",
+            "policy_mutation"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "generation",
+        "mechanism",
+        "token_type",
+        "issuer",
+        "audiences",
+        "resources",
+        "clients",
+        "required_context_digest",
+        "public_keys",
+        "credential_ceiling",
+        "max_lifetime_ms",
+        "verification_expires_ms",
+        "frontend_ids",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "m12-message": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.m12-message/2"
+        },
+        "kind": {
+          "enum": [
+            "delegation",
+            "evidence"
+          ]
+        },
+        "body": {
+          "$ref": "#/$defs/signed-evidence"
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

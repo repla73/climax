@@ -1,0 +1,704 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:native-backend:1",
+  "$defs": {
+    "connection-selection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        },
+        "route": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "generation",
+        "route"
+      ],
+      "additionalProperties": false
+    },
+    "target-selection": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "host_ref": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "urn:climax:contracts:1#/$defs/generation"
+        }
+      },
+      "required": [
+        "project_id",
+        "host_ref",
+        "host_generation"
+      ],
+      "additionalProperties": false
+    },
+    "retry-selector": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "urn:climax:contracts:1#/$defs/scope"
+        },
+        "namespace": {
+          "const": "configured-command"
+        },
+        "key": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        }
+      },
+      "required": [
+        "scope",
+        "namespace",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "retry-context": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.retry-context/1"
+        },
+        "subject": {
+          "$ref": "urn:climax:contracts:2#/$defs/native-subject"
+        },
+        "target": {
+          "$ref": "urn:climax:contracts:2#/$defs/target"
+        },
+        "selector": {
+          "$ref": "#/$defs/retry-selector"
+        }
+      },
+      "required": [
+        "schema",
+        "subject",
+        "target",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "configured-command-without-request-id": {
+      "type": "object",
+      "properties": {
+        "commands": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "exec"
+                  },
+                  "executable": {
+                    "type": "string",
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*(?![\\s\\S])",
+                    "minLength": 1
+                  },
+                  "argv": {
+                    "type": "array",
+                    "maxItems": 1024,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 65536,
+                      "pattern": "^[^\\u0000]*(?![\\s\\S])"
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "executable"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "shell"
+                  },
+                  "executable": {
+                    "type": "string",
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*(?![\\s\\S])",
+                    "minLength": 1
+                  },
+                  "command": {
+                    "type": "string",
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*(?![\\s\\S])"
+                  },
+                  "args": {
+                    "type": "array",
+                    "maxItems": 1024,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 65536,
+                      "pattern": "^[^\\u0000]*(?![\\s\\S])"
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "command"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "script"
+                  },
+                  "executable": {
+                    "type": "string",
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*(?![\\s\\S])",
+                    "minLength": 1
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 65536
+                  },
+                  "args": {
+                    "type": "array",
+                    "maxItems": 1024,
+                    "items": {
+                      "type": "string",
+                      "maxLength": 65536,
+                      "pattern": "^[^\\u0000]*(?![\\s\\S])"
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "sequence": {
+          "enum": [
+            "stop_on_failure",
+            "continue"
+          ]
+        },
+        "environment": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[^\\u0000]*(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "timeout_ms": {
+          "$ref": "urn:climax:contracts:1#/$defs/positive"
+        }
+      },
+      "required": [
+        "commands"
+      ],
+      "additionalProperties": false
+    },
+    "native-post-signing-hint": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "original_request_fingerprint": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        },
+        "authoritative": {
+          "const": false
+        },
+        "action": {
+          "const": "query_original_owner"
+        }
+      },
+      "required": [
+        "owner",
+        "original_request_fingerprint",
+        "authoritative",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "recovery-hint": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "urn:climax:contracts:1#/$defs/owner"
+        },
+        "original_request_fingerprint": {
+          "$ref": "urn:climax:contracts:1#/$defs/digest"
+        }
+      },
+      "required": [
+        "owner",
+        "original_request_fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "native-backend-operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "describe"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          },
+          "required": [
+            "action",
+            "request_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "prepare_submit"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "profile_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "deadline_ms": {
+              "$ref": "urn:climax:contracts:1#/$defs/positive"
+            },
+            "use_absolute_deadline": {
+              "const": true
+            },
+            "command": {
+              "$ref": "#/$defs/configured-command-without-request-id"
+            }
+          },
+          "required": [
+            "action",
+            "request_id",
+            "profile_id",
+            "deadline_ms",
+            "command"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "dispatch"
+            },
+            "request": {
+              "$ref": "urn:climax:native-observations:1#/$defs/native-application-request"
+            },
+            "recovery_context": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/retry-context"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "request",
+            "recovery_context"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "recover"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "target": {
+              "$ref": "urn:climax:contracts:2#/$defs/target"
+            },
+            "selector": {
+              "$ref": "#/$defs/retry-selector"
+            },
+            "expected_subject": {
+              "$ref": "urn:climax:contracts:2#/$defs/native-subject"
+            },
+            "recovery_hint": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/recovery-hint"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "request_id",
+            "target",
+            "selector",
+            "expected_subject",
+            "recovery_hint"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "native-backend-call": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.native-backend-call/1"
+        },
+        "connection": {
+          "$ref": "#/$defs/connection-selection"
+        },
+        "target": {
+          "$ref": "#/$defs/target-selection"
+        },
+        "call": {
+          "$ref": "#/$defs/native-backend-operation"
+        }
+      },
+      "required": [
+        "schema",
+        "connection",
+        "target",
+        "call"
+      ],
+      "additionalProperties": false
+    },
+    "native-backend-description": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.native-backend-description/1"
+        },
+        "target": {
+          "$ref": "urn:climax:contracts:2#/$defs/target"
+        },
+        "configuration_revision": {
+          "$ref": "urn:climax:contracts:1#/$defs/uint"
+        },
+        "profile_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "read": {
+              "type": "boolean"
+            },
+            "execute": {
+              "type": "boolean"
+            },
+            "control": {
+              "const": "requires_operation"
+            },
+            "revision": {
+              "$ref": "urn:climax:contracts:1#/$defs/uint"
+            },
+            "reason": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            }
+          },
+          "required": [
+            "read",
+            "execute",
+            "control",
+            "revision",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "target",
+        "configuration_revision",
+        "profile_id",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "prepared-host-submit": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.pi-prepared-host-submit/2"
+        },
+        "request": {
+          "$ref": "urn:climax:native-observations:1#/$defs/native-application-request"
+        },
+        "recovery_context": {
+          "$ref": "#/$defs/retry-context"
+        }
+      },
+      "required": [
+        "schema",
+        "request",
+        "recovery_context"
+      ],
+      "additionalProperties": false
+    },
+    "native-backend-recovery": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "original"
+            },
+            "owner": {
+              "$ref": "urn:climax:contracts:1#/$defs/owner"
+            },
+            "status": {
+              "$ref": "urn:climax:native-observations:1#/$defs/native-inspection-observation"
+            }
+          },
+          "required": [
+            "state",
+            "owner",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unconfirmed"
+            },
+            "owner": {
+              "type": "null"
+            },
+            "status": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "state",
+            "owner",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "native-backend-result": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.native-backend-result/1"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection-selection"
+            },
+            "target": {
+              "$ref": "#/$defs/target-selection"
+            },
+            "action": {
+              "const": "describe"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "result": {
+              "$ref": "#/$defs/native-backend-description"
+            }
+          },
+          "required": [
+            "schema",
+            "connection",
+            "target",
+            "action",
+            "request_id",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.native-backend-result/1"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection-selection"
+            },
+            "target": {
+              "$ref": "#/$defs/target-selection"
+            },
+            "action": {
+              "const": "prepare_submit"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "result": {
+              "$ref": "#/$defs/prepared-host-submit"
+            }
+          },
+          "required": [
+            "schema",
+            "connection",
+            "target",
+            "action",
+            "request_id",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.native-backend-result/1"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection-selection"
+            },
+            "target": {
+              "$ref": "#/$defs/target-selection"
+            },
+            "action": {
+              "const": "dispatch"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "result": {
+              "$ref": "urn:climax:native-observations:1#/$defs/native-application-response"
+            }
+          },
+          "required": [
+            "schema",
+            "connection",
+            "target",
+            "action",
+            "request_id",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "climax.native-backend-result/1"
+            },
+            "connection": {
+              "$ref": "#/$defs/connection-selection"
+            },
+            "target": {
+              "$ref": "#/$defs/target-selection"
+            },
+            "action": {
+              "const": "recover"
+            },
+            "request_id": {
+              "$ref": "urn:climax:contracts:1#/$defs/id"
+            },
+            "result": {
+              "$ref": "#/$defs/native-backend-recovery"
+            }
+          },
+          "required": [
+            "schema",
+            "connection",
+            "target",
+            "action",
+            "request_id",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "native-backend-error": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.native-backend-error/1"
+        },
+        "action": {
+          "enum": [
+            "describe",
+            "prepare_submit",
+            "dispatch",
+            "recover"
+          ]
+        },
+        "request_id": {
+          "$ref": "urn:climax:contracts:1#/$defs/id"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,80}$",
+          "maxLength": 80
+        },
+        "recovery": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/native-post-signing-hint"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "code",
+        "recovery"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

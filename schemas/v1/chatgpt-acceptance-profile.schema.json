@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/chatgpt-acceptance-profile.schema.json",
+  "title": "ChatGPT Read Fetch Acceptance Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "activation_state", "verified_at", "official_source", "client", "connectivity", "server", "canary", "external_gate"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_id": {"const": "chatgpt-pro-read-fetch-v1"},
+    "activation_state": {"const": "repository_only_unconfigured"},
+    "verified_at": {"type": "string", "format": "date"},
+    "official_source": {"const": "https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt"},
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plan", "surface", "developer_mode_required", "permission_mode", "full_mcp_write_available", "agent_mode_supported", "deep_research_mode", "tool_snapshot_refresh_required"],
+      "properties": {
+        "plan": {"const": "pro"},
+        "surface": {"const": "chatgpt_web"},
+        "developer_mode_required": {"const": true},
+        "permission_mode": {"const": "read_fetch_only"},
+        "full_mcp_write_available": {"const": false},
+        "agent_mode_supported": {"const": false},
+        "deep_research_mode": {"const": "read_fetch_only"},
+        "tool_snapshot_refresh_required": {"const": true}
+      }
+    },
+    "connectivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["remote_mcp_required", "private_server_transport", "loopback_backend_required", "public_ingress_allowed", "nginx_changes_allowed", "reserved_ports_forbidden"],
+      "properties": {
+        "remote_mcp_required": {"const": true},
+        "private_server_transport": {"const": "openai_secure_mcp_tunnel"},
+        "loopback_backend_required": {"const": true},
+        "public_ingress_allowed": {"const": false},
+        "nginx_changes_allowed": {"const": false},
+        "reserved_ports_forbidden": {"const": ["8778-8878"]}
+      }
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_version", "endpoint_path", "tool_names", "functional_tools", "fail_closed_tools", "write_tools"],
+      "properties": {
+        "protocol_version": {"const": "2025-11-25"},
+        "endpoint_path": {"const": "/mcp"},
+        "tool_names": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"type": "string"}},
+        "functional_tools": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+        "fail_closed_tools": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+        "write_tools": {"const": []}
+      }
+    },
+    "canary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "authoritative", "workspace_isolation_required", "skill_package", "skill_installed", "runtime_activated", "main_agent_unchanged", "existing_workflow_authoritative", "manual_fallback_retained"],
+      "properties": {
+        "agent_id": {"const": "media"},
+        "authoritative": {"const": false},
+        "workspace_isolation_required": {"const": true},
+        "skill_package": {"const": "canary/media-agent/skills/arch-gpt-read-only/SKILL.md"},
+        "skill_installed": {"const": false},
+        "runtime_activated": {"const": false},
+        "main_agent_unchanged": {"const": true},
+        "existing_workflow_authoritative": {"const": true},
+        "manual_fallback_retained": {"const": true}
+      }
+    },
+    "external_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["live_chatgpt_connection_required", "secure_tunnel_configuration_required", "live_credentials_required", "founder_owned_ui_action_required", "completed", "blocking_code"],
+      "properties": {
+        "live_chatgpt_connection_required": {"const": true},
+        "secure_tunnel_configuration_required": {"const": true},
+        "live_credentials_required": {"const": true},
+        "founder_owned_ui_action_required": {"const": true},
+        "completed": {"const": false},
+        "blocking_code": {"const": "external_activation_evidence_missing"}
+      }
+    }
+  }
+}

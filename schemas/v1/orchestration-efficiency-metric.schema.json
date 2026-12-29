@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/orchestration-efficiency-metric.schema.json",
+  "title": "Orchestration Efficiency Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "observation_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "flow_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "mode": {"enum": ["baseline", "canary", "shadow", "activated"]},
+    "agent_id": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "subject_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "profile_id": {"type": ["string", "null"], "maxLength": 200, "pattern": "^[A-Za-z0-9._:/@+-]+$"},
+    "profile_version": {"type": ["string", "null"], "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "elapsed_ms": {"type": "integer", "minimum": 0},
+    "tool_calls_total": {"type": "integer", "minimum": 0},
+    "unique_tool_actions": {"type": "integer", "minimum": 0},
+    "repeated_equivalent_calls": {"type": "integer", "minimum": 0},
+    "discovery_calls": {"type": "integer", "minimum": 0},
+    "evidence_chars_returned": {"type": "integer", "minimum": 0},
+    "input_tokens_estimated": {"type": ["integer", "null"], "minimum": 0},
+    "output_tokens": {"type": ["integer", "null"], "minimum": 0},
+    "context_peak_tokens": {"type": ["integer", "null"], "minimum": 0},
+    "retries": {"type": "integer", "minimum": 0},
+    "cache_hits": {"type": "integer", "minimum": 0},
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority_binding": {"enum": ["pass", "fail", "not_applicable"]},
+        "exact_subject": {"enum": ["pass", "fail", "not_applicable"]},
+        "required_tests": {"enum": ["pass", "fail", "not_applicable"]},
+        "critic_independence": {"enum": ["pass", "fail", "not_applicable"]},
+        "unchanged_head": {"enum": ["pass", "fail", "not_applicable"]},
+        "evidence_provenance": {"enum": ["pass", "fail", "not_applicable"]}
+      },
+      "required": ["authority_binding", "exact_subject", "required_tests", "critic_independence", "unchanged_head", "evidence_provenance"]
+    },
+    "notes": {"type": ["string", "null"], "maxLength": 1000}
+  },
+  "required": ["schema_version", "observation_id", "flow_id", "mode", "agent_id", "repository", "subject_commit", "profile_id", "profile_version", "observed_at", "elapsed_ms", "tool_calls_total", "unique_tool_actions", "repeated_equivalent_calls", "discovery_calls", "evidence_chars_returned", "input_tokens_estimated", "output_tokens", "context_peak_tokens", "retries", "cache_hits", "quality_gates", "notes"]
+}

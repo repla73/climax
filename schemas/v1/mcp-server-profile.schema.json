@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/mcp-server-profile.schema.json",
+  "title": "Read-only Semantic MCP Server Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "protocol_version": {"const": "2025-11-25"},
+    "server_name": {"const": "arch-gpt-read-only"},
+    "server_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "endpoint_path": {"const": "/mcp"},
+    "transport": {"const": "streamable_http"},
+    "sse_enabled": {"const": false},
+    "list_changed": {"const": false},
+    "authentication": {"const": "required_external_unconfigured"},
+    "origin_allowlist_required": {"const": true},
+    "deployed": {"const": false},
+    "maximum_request_bytes": {"const": 1048576},
+    "session_mode": {"const": "in_memory_header"},
+    "tools_only": {"const": true},
+    "tool_names": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "project_get_state",
+          "task_get",
+          "task_list",
+          "execution_get_status",
+          "receipt_get",
+          "review_get_subject",
+          "pr_get_ratification_context",
+          "audit_log_query"
+        ]
+      }
+    },
+    "implemented_backends": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"enum": ["project_get_state", "task_get", "receipt_get", "review_get_subject"]}
+    },
+    "fail_closed_backends": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"enum": ["task_list", "execution_get_status", "pr_get_ratification_context", "audit_log_query"]}
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readOnlyHint": {"const": true},
+        "destructiveHint": {"const": false},
+        "idempotentHint": {"const": true},
+        "openWorldHint": {"const": true}
+      },
+      "required": ["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"]
+    }
+  },
+  "required": [
+    "schema_version", "protocol_version", "server_name", "server_version",
+    "endpoint_path", "transport", "sse_enabled", "list_changed",
+    "authentication", "origin_allowlist_required", "deployed",
+    "maximum_request_bytes", "session_mode", "tools_only", "tool_names",
+    "implemented_backends", "fail_closed_backends", "annotations"
+  ]
+}

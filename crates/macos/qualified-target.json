@@ -1,0 +1,15 @@
+{
+  "schema": "climax.m11-target-qualification/1",
+  "status": "unqualified",
+  "profile": "climax-macos-native-host-user-v1",
+  "target": null,
+  "service": null,
+  "evidence": {},
+  "limitations": [
+    "Partial macOS 26 arm64 evidence is retained in docs/development/CLIMAX-M11-QUALIFICATION.json; it is not qualification and cannot enable this profile.",
+    "Positive Apple-valid-signed XPC peer authentication and dependent native process properties remain mandatory Q11 evidence before native release, installation, activation or cutover.",
+    "Native Intel, persistent services, administrative run-as, production signing and notarization remain disabled.",
+    "Apple container execution is Linux in a virtual machine and cannot satisfy native macOS qualification."
+  ],
+  "reason": "q11_positive_apple_valid_signed_macos26_arm64_deferred_to_m16"
+}

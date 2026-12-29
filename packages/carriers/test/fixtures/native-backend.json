@@ -1,0 +1,311 @@
+{
+  "schema": "climax.native-backend-test-vectors/1",
+  "fixtures": {
+    "describe": {
+      "schema": "climax.native-backend-call/1",
+      "connection": {
+        "id": "provider-a",
+        "generation": 1,
+        "route": "primary"
+      },
+      "target": {
+        "project_id": "native-a",
+        "host_ref": "host-a",
+        "host_generation": "3"
+      },
+      "call": {
+        "action": "describe",
+        "request_id": "describe-a"
+      }
+    },
+    "prepare": {
+      "schema": "climax.native-backend-call/1",
+      "connection": {
+        "id": "provider-a",
+        "generation": 1,
+        "route": "primary"
+      },
+      "target": {
+        "project_id": "native-a",
+        "host_ref": "host-a",
+        "host_generation": "3"
+      },
+      "call": {
+        "action": "prepare_submit",
+        "request_id": "prepare-a",
+        "profile_id": "profile-a",
+        "deadline_ms": 5000,
+        "command": {
+          "commands": [
+            {
+              "kind": "exec",
+              "executable": "/usr/bin/printf",
+              "argv": [
+                "hello"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "submit": {
+      "schema": "climax.native-backend-call/1",
+      "connection": {
+        "id": "provider-a",
+        "generation": 1,
+        "route": "primary"
+      },
+      "target": {
+        "project_id": "native-a",
+        "host_ref": "host-a",
+        "host_generation": "3"
+      },
+      "call": {
+        "action": "dispatch",
+        "request": {
+          "host_ref": "host-a",
+          "action": "submit",
+          "request": {
+            "request_id": "submit-a",
+            "request": {
+              "bounds": {
+                "acquisition": "denied",
+                "capability": "general.execute",
+                "effects": [
+                  "observe"
+                ],
+                "filesystem": [
+                  "workspace-root-a"
+                ],
+                "interruption": "cancel_on_revoke",
+                "lifetime": {
+                  "deadline_ms": 9000,
+                  "kind": "bounded"
+                },
+                "limits": {
+                  "cpu_ms": 1000,
+                  "disk_bytes": 1000000,
+                  "memory_bytes": 1000000,
+                  "open_files": 64,
+                  "pids": 16,
+                  "stderr_bytes": 10000,
+                  "stdout_bytes": 10000,
+                  "wall_ms": 5000
+                },
+                "native_privilege": "restricted",
+                "network": [],
+                "profile_digest": "1900eab6c028483d7126599ee6f50de0d27907b5c65fa90524580b4b0f9852b0",
+                "publication": null,
+                "recovery": {
+                  "absent_predicate": null,
+                  "classification": "one_shot",
+                  "complete_predicate": null,
+                  "native_key": null,
+                  "query_contract": null
+                },
+                "required_evidence": [
+                  "cleanup",
+                  "output",
+                  "process_exit",
+                  "residue"
+                ],
+                "run_as": "user-a",
+                "scope": {
+                  "host_ref": "host-a",
+                  "kind": "workspace",
+                  "workspace_ref": "workspace-a"
+                },
+                "secrets": [],
+                "trust": "enforced"
+              },
+              "invocation": {
+                "ambient_environment": false,
+                "commands": [
+                  {
+                    "argv": [
+                      "printf",
+                      "%s",
+                      "a b",
+                      "$HOME",
+                      ""
+                    ],
+                    "executable": "/usr/bin/printf",
+                    "executable_digest": "2abfca9157e93993aa507ca6b6ce908708c3a5c5b43bc7251638b0420361c79f",
+                    "kind": "exec"
+                  }
+                ],
+                "cwd": {
+                  "path": ".",
+                  "root_identity": "4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+                },
+                "environment": [
+                  {
+                    "kind": "literal",
+                    "name": "LANG",
+                    "value": "C.UTF-8"
+                  }
+                ],
+                "sequence": "stop_on_failure",
+                "stdin": {
+                  "kind": "none"
+                }
+              },
+              "retry": {
+                "key": "key-a",
+                "namespace": "configured-command",
+                "request_contract": "climax.public-request/2",
+                "schema": "climax.retry-identity/2",
+                "scope": {
+                  "host_ref": "host-a",
+                  "kind": "workspace",
+                  "workspace_ref": "workspace-a"
+                }
+              },
+              "schema": "climax.public-request/2",
+              "target_identity": {
+                "broker": {
+                  "generation": "7",
+                  "ref": "climax-broker-a"
+                },
+                "host_generation": "3",
+                "host_ref": "host-a",
+                "policy_epoch": "8",
+                "profile": {
+                  "generation": "6",
+                  "policy_digest": "1900eab6c028483d7126599ee6f50de0d27907b5c65fa90524580b4b0f9852b0",
+                  "ref": "restricted-a"
+                },
+                "run_as": {
+                  "generation": "5",
+                  "ref": "user-a"
+                },
+                "workspace": {
+                  "generation": "4",
+                  "ref": "workspace-a",
+                  "root_identity": "4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2"
+                }
+              }
+            }
+          }
+        },
+        "recovery_context": {
+          "schema": "climax.retry-context/1",
+          "subject": {
+            "authority_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "principal_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema": "climax.native-subject/1"
+          },
+          "target": {
+            "broker_generation": "7",
+            "broker_ref": "climax-broker-a",
+            "host_generation": "3",
+            "host_ref": "host-a"
+          },
+          "selector": {
+            "scope": {
+              "host_ref": "host-a",
+              "kind": "workspace",
+              "workspace_ref": "workspace-a"
+            },
+            "namespace": "configured-command",
+            "key": "key-a"
+          }
+        }
+      }
+    },
+    "recover": {
+      "schema": "climax.native-backend-call/1",
+      "connection": {
+        "id": "provider-a",
+        "generation": 1,
+        "route": "primary"
+      },
+      "target": {
+        "project_id": "native-a",
+        "host_ref": "host-a",
+        "host_generation": "3"
+      },
+      "call": {
+        "action": "recover",
+        "request_id": "recover-a",
+        "target": {
+          "broker_generation": "7",
+          "broker_ref": "climax-broker-a",
+          "host_generation": "3",
+          "host_ref": "host-a"
+        },
+        "selector": {
+          "scope": {
+            "host_ref": "host-a",
+            "kind": "workspace",
+            "workspace_ref": "workspace-a"
+          },
+          "namespace": "configured-command",
+          "key": "key-a"
+        },
+        "expected_subject": {
+          "authority_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "principal_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "schema": "climax.native-subject/1"
+        },
+        "recovery_hint": null
+      }
+    }
+  },
+  "negative": [
+    {
+      "fixture": "describe",
+      "path": "/credentials",
+      "value": "forbidden"
+    },
+    {
+      "fixture": "describe",
+      "path": "/connection/generation",
+      "value": "1"
+    },
+    {
+      "fixture": "describe",
+      "path": "/target/host_generation",
+      "value": 1
+    },
+    {
+      "fixture": "submit",
+      "path": "/call/recovery_context",
+      "value": null
+    },
+    {
+      "fixture": "submit",
+      "path": "/call/recovery_context/subject/principal_id",
+      "value": "invalid"
+    },
+    {
+      "fixture": "submit",
+      "path": "/call/recovery_context/selector/key",
+      "value": "drift"
+    },
+    {
+      "fixture": "recover",
+      "path": "/call/target/host_ref",
+      "value": "different"
+    },
+    {
+      "fixture": "prepare",
+      "path": "/call/command/request_id",
+      "value": "forbidden"
+    },
+    {
+      "fixture": "prepare",
+      "path": "/call/command/actor",
+      "value": {
+        "authority_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "principal_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "schema": "climax.native-subject/1"
+      }
+    },
+    {
+      "fixture": "describe",
+      "path": "/call/action",
+      "value": "authority.command"
+    }
+  ]
+}

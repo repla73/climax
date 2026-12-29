@@ -1,0 +1,39 @@
+[package]
+license.workspace = true
+name = "climax-supervisor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints.rust]
+# Only the documented native launch boundary and synthetic signal fixture allow unsafe code.
+unsafe_code = "deny"
+
+[features]
+m11-native-qualification-fixture = []
+m17-verity-qualification-fixture = []
+
+[dependencies]
+climax-host-channel.workspace = true
+climax-macos.workspace = true
+climax-contracts.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+tokio.workspace = true
+rustix.workspace = true
+libc.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+climax-helper = { path = "../helper", version = "=0.0.0" }
+climax-linux.workspace = true
+climax-ipc.workspace = true
+sha2.workspace = true
+
+[[bin]]
+name = "climax-verity-qualification"
+path = "src/bin/verity_qualification.rs"
+required-features = ["m17-verity-qualification-fixture"]
+
+[dev-dependencies]
+climax-broker.workspace = true

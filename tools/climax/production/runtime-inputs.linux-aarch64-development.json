@@ -1,0 +1,317 @@
+{
+  "schema": "climax.portable-runtime-inputs/1",
+  "target": "linux-aarch64-glibc",
+  "qualification": "development_only",
+  "node": {
+    "version": "24.24.0",
+    "filename": "node-v24.24.0-linux-arm64.tar.xz",
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.xz",
+    "sha256": "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31",
+    "license_url": "https://github.com/nodejs/node/blob/v24.24.0/LICENSE"
+  },
+  "python": {
+    "version": "3.13.18",
+    "filename": "cpython-3.13.18+20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.13.18%2B20261211-aarch64-unknown-linux-gnu-install_only.tar.gz",
+    "sha256": "59aac76a6fee75a5f3cfc02176f345cd1b92c2efface53d172c44844cb698d7a",
+    "license_url": "https://github.com/python/cpython/blob/v3.13.18/LICENSE"
+  },
+  "cloudflared": {
+    "version": "2026.10.0",
+    "filename": "cloudflared-linux-arm64",
+    "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-linux-arm64",
+    "sha256": "e6422b9d4f72d3194bc5a38676f13667c06666523217b842a877d72a80b5ac08",
+    "license_url": "https://github.com/cloudflare/cloudflared/blob/2026.10.0/LICENSE"
+  },
+  "notices": [
+    {
+      "filename": "cpython-3.13.18-LICENSE",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.18/LICENSE",
+      "sha256": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+    },
+    {
+      "filename": "cloudflared-2026.10.0-LICENSE",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflared/2026.10.0/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "filename": "node-24.24.0-LICENSE",
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.24.0/LICENSE",
+      "sha256": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b"
+    },
+    {
+      "filename": "python-standalone-LICENSE",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "filename": "python-standalone-LICENSE.bdb.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.bdb.txt",
+      "sha256": "3bdff06e69991c94664f2ef5c5f8096f60b7dbec071756ea6cc26b445e06ec5b"
+    },
+    {
+      "filename": "python-standalone-LICENSE.bzip2.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.bzip2.txt",
+      "sha256": "1f38bbc7caacafd65169276d759c0d88c991b753b643ce35d0e45ea1971dd441"
+    },
+    {
+      "filename": "python-standalone-LICENSE.cpython.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.cpython.txt",
+      "sha256": "86e61415828a8b5b06ec8d024e6f086ce155a8b85fd0c419c0ba4dc004e74fdd"
+    },
+    {
+      "filename": "python-standalone-LICENSE.expat.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.expat.txt",
+      "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534"
+    },
+    {
+      "filename": "python-standalone-LICENSE.fontconfig.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.fontconfig.txt",
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067"
+    },
+    {
+      "filename": "python-standalone-LICENSE.freetype.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.freetype.txt",
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libX11.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libX11.txt",
+      "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libXau.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libXau.txt",
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libXft.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libXft.txt",
+      "sha256": "7cda22286b1379b9b73df695f72cbad36595e65b039a5fbc5c89b69ecc44438c"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libXrender.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libXrender.txt",
+      "sha256": "bbe1db89c48816c48248796adac91defd8fbde1141b145f01511781ab87f29a1"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libedit.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libedit.txt",
+      "sha256": "29cea33c32bbc9785142386377915612a2fa786482c46843383384aded2e09b1"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libffi.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libffi.txt",
+      "sha256": "deaf3a42effb551a5b140fa9afefed183a27f1341c6d1bf430d106a5e6931fc0"
+    },
+    {
+      "filename": "python-standalone-LICENSE.liblzma.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.liblzma.txt",
+      "sha256": "9a4062de0a2c388a98cf35a35d348b62fa97c838a71c3c28ee1a2d7d0a565b02"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libuuid.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libuuid.txt",
+      "sha256": "122ee1f7e258f2c3c0e538a75c037684f420454bf3850ddc74ce750bbf5fe86b"
+    },
+    {
+      "filename": "python-standalone-LICENSE.libxcb.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.libxcb.txt",
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd"
+    },
+    {
+      "filename": "python-standalone-LICENSE.mpdecimal.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.mpdecimal.txt",
+      "sha256": "669512af7219f58be03a398766d7c9da11a3b3df9d3f05cb74c5ceca25c8da3b"
+    },
+    {
+      "filename": "python-standalone-LICENSE.ncurses.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.ncurses.txt",
+      "sha256": "87a4c4442337b8968ef956031c406b74f9cb7149b7ba87311bdaba534816201c"
+    },
+    {
+      "filename": "python-standalone-LICENSE.openssl-3.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.openssl-3.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "filename": "python-standalone-LICENSE.sqlite.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.sqlite.txt",
+      "sha256": "38bef3d28b24f145ea293bd3b6eb4b20396982abc8303128fb493986ea5bc719"
+    },
+    {
+      "filename": "python-standalone-LICENSE.tcl.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.tcl.txt",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
+    },
+    {
+      "filename": "python-standalone-LICENSE.tix.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.tix.txt",
+      "sha256": "3ac5cdd0bef6c43ce34c6a7ced452081d9e5a0bf94082b9f9147d23ec9e214f5"
+    },
+    {
+      "filename": "python-standalone-LICENSE.zlib-ng.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.zlib-ng.txt",
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee"
+    },
+    {
+      "filename": "python-standalone-LICENSE.zlib.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.zlib.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "filename": "python-standalone-LICENSE.zstd.txt",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/LICENSE.zstd.txt",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "filename": "python-standalone-python-licenses.rst",
+      "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/8e4de408f39222dad5101bdc04cf8bab9e8e49b5/python-licenses.rst",
+      "sha256": "e43fb936c6655d7996dba480d7ebdea492d6040ec388eb8ed9d1000f72de8cab"
+    }
+  ],
+  "openai": {
+    "version": "0.0.16",
+    "archive": {
+      "filename": "tunnel-client-runtime-v0.0.16-linux-arm64.zip",
+      "url": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-runtime-v0.0.16-linux-arm64.zip",
+      "sha256": "ec3bc4815e1b9f7a0773b24de45f64841d9aebe170a58b62742e3f1cef4ac088"
+    },
+    "sbom": {
+      "filename": "tunnel-client-runtime-v0.0.16-linux-arm64.spdx.json",
+      "url": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-runtime-v0.0.16-linux-arm64.spdx.json",
+      "sha256": "84c352a6fecb33473d95e657003ebc77fec1d39dd80cfc05bc47a6242263bc1c"
+    },
+    "licenses": {
+      "filename": "tunnel-client-runtime-v0.0.16-linux-arm64-licenses.txt",
+      "url": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-runtime-v0.0.16-linux-arm64-licenses.txt",
+      "sha256": "4c4b2a6172d433653d13d8a14ab2e143b4c6c7bdeccf0e67a3e0a0e24fe6159b"
+    },
+    "checksums": {
+      "filename": "SHA256SUMS.txt",
+      "url": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/SHA256SUMS.txt",
+      "sha256": "fcce864a5935655534cc3d981257509579dbb5c71dbaec64c17a157ca9d65e56"
+    },
+    "provenance": {
+      "filename": "tunnel-client-v0.0.16-provenance.sigstore.json",
+      "url": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-v0.0.16-provenance.sigstore.json",
+      "sha256": "adae10fe6a877d05bee25f4d5fc2c0623c76189ac5af7387efa1c0152e16d3ab"
+    }
+  },
+  "wheels": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "purpose": "runtime"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.0",
+      "filename": "cffi-2.1.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/3a/a6/e879bb68cc23a2bc9ba8f4b7d8019f0c2694bad2ab6c4a3701d429439f58/cffi-2.1.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "ff067a8d8d880e7809e4ac88eb009bb848870115317b306666502ccad30b147f",
+      "purpose": "runtime"
+    },
+    {
+      "name": "click",
+      "version": "8.4.2",
+      "filename": "click-8.4.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/fb/e2/79c688af8b210d232694e31e59da9f6ec747bae31c3f5946e4e9b98860d5/click-8.4.2-py3-none-any.whl",
+      "sha256": "e6f9f66136c816745b9d65817da91d61d957fb16e02e4dcd0552553c5a197b76",
+      "purpose": "runtime"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_28_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/31/5f/e52f9ec2a834bf8ce6e33e186bed4fcfce784a62d2cdca8d6e7c297d71c9/cryptography-51.0.1-cp311-abi3-manylinux_2_28_aarch64.whl",
+      "sha256": "ebbced27e4707c8871ba65533b3375a2686592f14a5e928d8006ecce8d548c95",
+      "purpose": "runtime"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "purpose": "runtime"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "purpose": "runtime"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "purpose": "runtime"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "filename": "pycparser-3.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl",
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+      "purpose": "runtime"
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "filename": "pyjwt-2.15.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "purpose": "runtime"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/50/31/b20f376d3f810b9b2371e72ef5adb33879b25edb7a6d072cb7ca0c486398/pyyaml-6.0.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "ee2922902c45ae8ccada2c5b501ab86c36525b883eff4255313a253a3160861c",
+      "purpose": "runtime"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "purpose": "runtime"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.5.1",
+      "filename": "rpds_py-2026.5.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "url": "https://files.pythonhosted.org/packages/7c/46/d84105f062e626a1b233f863907288a4708c2d833b8b4c6fb2764bc080c0/rpds_py-2026.5.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "b5c30f3f04eef4fbd362226a6f31d7c8895ca4fbb6e0b790f6890a98d8da8559",
+      "purpose": "runtime"
+    },
+    {
+      "name": "setuptools",
+      "version": "80.10.2",
+      "filename": "setuptools-80.10.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/94/b8/f1f62a5e3c0ad2ff1d189590bfa4c46b4f3b6e49cef6f26c6ee4e575394d/setuptools-80.10.2-py3-none-any.whl",
+      "sha256": "95b30ddfb717250edb492926c92b5221f7ef3fbcc2b07579bcd4a27da21d0173",
+      "purpose": "build"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.50.1",
+      "filename": "uvicorn-0.50.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/f2/59/02c7859295b001e77b8079fc9df9f8161b7c872cbf7ea8dab70cf51d61f1/uvicorn-0.50.1-py3-none-any.whl",
+      "sha256": "8139bce59602f55d497c9ed77af3117b0b5fa033e3e887193fa00a5968c38c57",
+      "purpose": "runtime"
+    }
+  ],
+  "requirements_sha256": "087faca4ffab2ff3e349b530c682f8e9d724f01e9c33500a2a990f72b8f021a2",
+  "runtime_layout": "climax.private-runtime/1"
+}

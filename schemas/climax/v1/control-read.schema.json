@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:control-read:1",
+  "title": "Partial native Climax control read projection",
+  "description": "Non-authoritative current host/process observation. Project and profile bindings are not observed. No carrier identity, broker owner, operation store, or inferred generation.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "climax.control-read/1"
+    },
+    "authority": {
+      "const": "read_projection_only"
+    },
+    "view": {
+      "enum": [
+        "health",
+        "inventory",
+        "state"
+      ]
+    },
+    "partial": {
+      "const": true
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "hostname": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$"
+        },
+        "project_id": {
+          "const": null
+        },
+        "repository": {
+          "const": null
+        },
+        "basis": {
+          "const": "local_host_only"
+        },
+        "canonical_identity": {
+          "const": "not_observed"
+        },
+        "host_ref": {
+          "const": null
+        },
+        "host_generation": {
+          "const": null
+        }
+      },
+      "required": [
+        "hostname",
+        "project_id",
+        "repository",
+        "basis",
+        "canonical_identity",
+        "host_ref",
+        "host_generation"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 17,
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "prefixItems": [
+        {
+          "const": {
+            "id": "native_read",
+            "required": true,
+            "status": "ready",
+            "basis": "current_process"
+          }
+        }
+      ]
+    },
+    "result": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "authority",
+    "view",
+    "partial",
+    "identity",
+    "components",
+    "result"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "view": {
+            "const": "health"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/health"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "view": {
+            "const": "inventory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/inventory"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "view": {
+            "const": "state"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "$ref": "#/$defs/state"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "process": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "native_read"
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "uid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "component",
+        "pid",
+        "uid"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+          "not": {
+            "enum": [
+              "native_read",
+              "runtime_profile"
+            ]
+          }
+        },
+        "required": {
+          "const": false
+        },
+        "status": {
+          "enum": [
+            "disabled",
+            "starting",
+            "ready",
+            "unavailable"
+          ]
+        },
+        "basis": {
+          "const": "adapter_readiness"
+        }
+      },
+      "required": [
+        "id",
+        "required",
+        "status",
+        "basis"
+      ],
+      "additionalProperties": false
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "live": {
+          "const": true
+        },
+        "ready": {
+          "const": true
+        },
+        "readiness_scope": {
+          "const": "native_control_reads"
+        },
+        "degraded": {
+          "type": "boolean"
+        },
+        "execution_readiness": {
+          "const": "not_observed"
+        }
+      },
+      "required": [
+        "live",
+        "ready",
+        "readiness_scope",
+        "degraded",
+        "execution_readiness"
+      ],
+      "additionalProperties": false
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "const": "local_process_only"
+        },
+        "processes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/process"
+          }
+        },
+        "runtime_profile_id": {
+          "const": null
+        },
+        "fleet": {
+          "const": "not_observed"
+        }
+      },
+      "required": [
+        "coverage",
+        "processes",
+        "runtime_profile_id",
+        "fleet"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "native_read": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "serving"
+            },
+            "component": {
+              "const": "native_read"
+            },
+            "pid": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "uid": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          },
+          "required": [
+            "status",
+            "component",
+            "pid",
+            "uid"
+          ],
+          "additionalProperties": false
+        },
+        "operations": {
+          "const": "not_observed"
+        },
+        "receipts": {
+          "const": "not_observed"
+        },
+        "coordinator": {
+          "const": "not_observed"
+        }
+      },
+      "required": [
+        "native_read",
+        "operations",
+        "receipts",
+        "coordinator"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

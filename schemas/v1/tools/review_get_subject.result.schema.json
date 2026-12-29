@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/example/project/tree/main/schemas/v1/tools/review_get_subject.result.schema.json",
+  "title": "Review Get Subject Result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:/@+-]+$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:/@+-]+$"
+        },
+        "subject_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "implementation_subject": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "revision_required",
+            "blocked",
+            "rejected",
+            null
+          ]
+        },
+        "request": {
+          "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "review_id",
+        "task_id",
+        "subject_commit",
+        "implementation_subject",
+        "verdict",
+        "request",
+        "decision"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "https://github.com/example/project/tree/main/schemas/v1/evidence-reference.schema.json"
+      }
+    },
+    "next_cursor": {
+      "const": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "observed_at",
+    "data",
+    "provenance",
+    "next_cursor"
+  ]
+}

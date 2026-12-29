@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "arch-gpt-p1-06a-primary-media-canary-v1",
+  "activation_state": "operator_values_required",
+  "backend": {
+    "bind": "127.0.0.1",
+    "port": 8891,
+    "workers": 1,
+    "public_ingress": false,
+    "nginx_changes": false
+  },
+  "tunnel": {
+    "provider": "openai_secure_mcp_tunnel",
+    "health_bind": "127.0.0.1",
+    "health_port": 8892
+  },
+  "origins": [
+    "https://chatgpt.com",
+    "https://chat.openai.com"
+  ],
+  "repository": {
+    "slug": "example/project",
+    "project_id": "arch-gpt"
+  },
+  "authorization": {
+    "required_scope": "arch-gpt.read",
+    "algorithms": [
+      "RS256"
+    ]
+  },
+  "environment": {
+    "tunnel_id": "ARCH_GPT_TUNNEL_ID",
+    "resource_uri": "ARCH_GPT_RESOURCE_URI",
+    "authorization_server": "ARCH_GPT_AUTHORIZATION_SERVER",
+    "jwks_path": "ARCH_GPT_JWKS_PATH",
+    "github_token": "ARCH_GPT_GITHUB_TOKEN",
+    "audit_path": "ARCH_GPT_AUDIT_PATH",
+    "evidence_public_key_path": "ARCH_GPT_EVIDENCE_PUBLIC_KEY_PATH"
+  }
+}

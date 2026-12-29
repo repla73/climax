@@ -1,0 +1,701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:climax:host-control:1",
+  "title": "Transport-neutral Climax host-control projection boundary",
+  "description": "Non-authoritative boundary over existing M01/M08 broker and physical truth. Inspection exposes exact M01 records and exact retained output batches; it owns no operation, retry, grant, or settlement state.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,127}$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "generation": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})*$",
+      "maxLength": 262144
+    },
+    "uint": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "host_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "host_generation": {
+          "$ref": "#/$defs/generation"
+        }
+      },
+      "required": [
+        "project_id",
+        "host_ref",
+        "host_generation"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "runtime": {
+          "enum": [
+            "climax-target",
+            "legacy-python"
+          ]
+        },
+        "broker_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "broker_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "store_uuid": {
+          "$ref": "#/$defs/id"
+        },
+        "store_generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "runtime",
+        "broker_ref",
+        "broker_generation",
+        "store_uuid",
+        "store_generation",
+        "operation_id"
+      ],
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.projection/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "possible_start",
+            "running",
+            "terminal",
+            "outcome_unknown"
+          ]
+        },
+        "settlement_digest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "owner",
+        "sequence",
+        "state",
+        "settlement_digest",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.host-control-request/1"
+        },
+        "action": {
+          "enum": [
+            "health",
+            "inventory",
+            "state",
+            "submit",
+            "status",
+            "cancel",
+            "collect",
+            "operation",
+            "approval",
+            "evidence",
+            "receipt"
+          ]
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/target"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_hex": {
+          "oneOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/hex"
+                },
+                {
+                  "minLength": 2
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/owner"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "target",
+        "request_hex",
+        "owner",
+        "attempt_id",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "inspection-request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.control-inspection/1"
+        },
+        "view": {
+          "enum": [
+            "status",
+            "operation",
+            "approval",
+            "evidence",
+            "receipt",
+            "collection"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auth_evidence_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        }
+      },
+      "required": [
+        "schema",
+        "view",
+        "owner",
+        "attempt_id",
+        "auth_evidence_ref",
+        "request_id",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "not_required",
+            "satisfied"
+          ]
+        },
+        "grant_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "approval_evidence_ref": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "grant_ref",
+        "approval_evidence_ref"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "next_cursor": {
+          "$ref": "#/$defs/uint"
+        },
+        "stdout_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})*$",
+          "maxLength": 16384
+        },
+        "stderr_hex": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2})*$",
+          "maxLength": 16384
+        },
+        "eof": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cursor",
+        "next_cursor",
+        "stdout_hex",
+        "stderr_hex",
+        "eof"
+      ],
+      "additionalProperties": false
+    },
+    "t0": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t0/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "t1": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t1/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "consumption": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.consumption/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.receipt/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "prestart": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.prestart-evidence/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "settlement": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.t2/1"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        }
+      },
+      "required": [
+        "schema",
+        "owner"
+      ],
+      "additionalProperties": true
+    },
+    "inspection-result": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.control-inspection-result/1"
+        },
+        "view": {
+          "enum": [
+            "status",
+            "operation",
+            "approval",
+            "evidence",
+            "receipt",
+            "collection"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "projection": {
+          "$ref": "#/$defs/projection"
+        },
+        "plan_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "invocation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "approval": {
+          "$ref": "#/$defs/approval"
+        },
+        "t0": {
+          "$ref": "#/$defs/t0"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t1": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/t1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consumption": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/consumption"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prestart": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/prestart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settlement": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/settlement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/output"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_digest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authoritative": {
+          "const": false
+        }
+      },
+      "required": [
+        "schema",
+        "view",
+        "owner",
+        "target",
+        "projection",
+        "plan_digest",
+        "invocation_digest",
+        "approval",
+        "t0",
+        "attempt_id",
+        "t1",
+        "consumption",
+        "receipt",
+        "prestart",
+        "settlement",
+        "output",
+        "output_digest",
+        "authoritative"
+      ],
+      "additionalProperties": false
+    },
+    "child": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "attempt_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "owner",
+        "attempt_id"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "climax.host-control-response/1"
+        },
+        "action": {
+          "enum": [
+            "health",
+            "inventory",
+            "state",
+            "submit",
+            "status",
+            "cancel",
+            "collect",
+            "operation",
+            "approval",
+            "evidence",
+            "receipt"
+          ]
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "authoritative": {
+          "const": false
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/target"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projection": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/projection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "read": {},
+        "inspection": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/inspection-result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "child": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/child"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "action",
+        "request_id",
+        "authoritative",
+        "target",
+        "projection",
+        "read",
+        "inspection",
+        "child"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/inspection-request"
+    },
+    {
+      "$ref": "#/$defs/inspection-result"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ]
+}

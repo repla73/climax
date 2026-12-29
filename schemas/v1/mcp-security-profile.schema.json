@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arch-gpt.local/schemas/v1/mcp-security-profile.schema.json",
+  "title": "CLImax MCP Security Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_version",
+    "activation_state",
+    "authorization",
+    "limits",
+    "audit",
+    "private_connectivity"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_version": {"const": "1.0.0"},
+    "activation_state": {"const": "repository_only_unconfigured"},
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_scope", "resource_uri", "authorization_servers"],
+      "properties": {
+        "required_scope": {"const": "arch-gpt.read"},
+        "resource_uri": {"type": "null"},
+        "authorization_servers": {"type": "array", "maxItems": 0}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximum_request_bytes",
+        "maximum_response_bytes",
+        "requests_per_window",
+        "window_seconds",
+        "maximum_sessions",
+        "session_idle_ttl_seconds",
+        "maximum_runtime_workers"
+      ],
+      "properties": {
+        "maximum_request_bytes": {"const": 1048576},
+        "maximum_response_bytes": {"const": 1048576},
+        "requests_per_window": {"const": 60},
+        "window_seconds": {"const": 60},
+        "maximum_sessions": {"const": 1024},
+        "session_idle_ttl_seconds": {"const": 1800},
+        "maximum_runtime_workers": {"const": 1}
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximum_event_bytes",
+        "metadata_retention_days",
+        "security_retention_days",
+        "fail_closed",
+        "raw_request_bodies",
+        "raw_response_bodies",
+        "authorization_tokens",
+        "raw_prompts",
+        "full_transcripts",
+        "hash_chain"
+      ],
+      "properties": {
+        "maximum_event_bytes": {"const": 8192},
+        "metadata_retention_days": {"const": 90},
+        "security_retention_days": {"const": 365},
+        "fail_closed": {"const": true},
+        "raw_request_bodies": {"const": false},
+        "raw_response_bodies": {"const": false},
+        "authorization_tokens": {"const": false},
+        "raw_prompts": {"const": false},
+        "full_transcripts": {"const": false},
+        "hash_chain": {"const": "sha256"}
+      }
+    },
+    "private_connectivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "backend_bind",
+        "service_port",
+        "public_ingress",
+        "funnel_enabled",
+        "nginx_changes",
+        "reserved_ports",
+        "tunnel_configured",
+        "deployed"
+      ],
+      "properties": {
+        "provider": {"const": "openai_secure_mcp_tunnel"},
+        "backend_bind": {"enum": ["127.0.0.1", "::1"]},
+        "service_port": {"type": "null"},
+        "public_ingress": {"const": false},
+        "funnel_enabled": {"const": false},
+        "nginx_changes": {"const": false},
+        "reserved_ports": {"const": "8778-8878"},
+        "tunnel_configured": {"const": false},
+        "deployed": {"const": false}
+      }
+    }
+  }
+}

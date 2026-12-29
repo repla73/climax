@@ -1,0 +1,20 @@
+[Unit]
+Description=CLImax isolated named connections
+After=climax-authority.service climax-host.service
+Requires=climax-authority.service climax-host.service
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=90
+User=0
+Group=0
+ExecStart=@PYTHON@ -I -B @RELEASE@/collection.py --manifest-sha256 @RELEASE_SHA@ --policy @LAUNCH_POLICY@ --desired @DESIRED_VIEW@
+Restart=no
+KillMode=control-group
+TimeoutStopSec=45
+SendSIGKILL=yes
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_KILL CAP_DAC_READ_SEARCH
+[Install]
+WantedBy=multi-user.target

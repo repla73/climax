@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "arch-gpt-p1-06h-descope-direct-v1",
+  "activation_state": "inactive_operator_install_required",
+  "backend": {
+    "bind": "127.0.0.1",
+    "port": 8893,
+    "workers": 1,
+    "public_ingress": false,
+    "nginx_changes": false
+  },
+  "resource": {
+    "uri": "https://climax.example.invalid/mcp",
+    "documentation": "https://climax.example.invalid/",
+    "authorization_server": "https://identity.example.invalid/v1/apps/agentic/PExampleDestination00000000/RSExampleDestination00000001",
+    "jwks_uri": "https://identity.example.invalid/PExampleDestination00000000/.well-known/jwks.json",
+    "required_scope": "arch-gpt.read",
+    "bearer_methods_supported": [
+      "header"
+    ]
+  },
+  "repository": {
+    "slug": "example/project",
+    "project_id": "arch-gpt"
+  },
+  "environment": {
+    "jwks_path": "ARCH_GPT_JWKS_PATH",
+    "github_token": "ARCH_GPT_GITHUB_TOKEN",
+    "audit_path": "ARCH_GPT_AUDIT_PATH"
+  }
+}

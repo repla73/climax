@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/example/project/tree/main/schemas/v1/tools/climax_execution_submit.result.schema.json",
+  "type":"object","additionalProperties":false,
+  "properties":{
+    "schema_version":{"const":"1.0"},"request_id":{"type":"string"},"observed_at":{"type":"string","format":"date-time"},
+    "data":{"type":"object","additionalProperties":false,"properties":{"operation_id":{"type":"string"},"state":{"type":"string"},"existing":{"type":"boolean"},"request_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"}},"required":["operation_id","state","existing","request_digest"]}
+  },"required":["schema_version","request_id","observed_at","data"]
+}

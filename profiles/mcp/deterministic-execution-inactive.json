@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "climax-deterministic-execution-mcp-inactive-v1",
+  "protocol_version": "2025-11-25",
+  "deployed": false,
+  "enabled_by_default": false,
+  "required_scope": "arch-gpt.execute",
+  "read_scope_grants_execution": false,
+  "generic_shell": false,
+  "arbitrary_argv": false,
+  "arbitrary_host_paths": false,
+  "tool_names": [
+    "climax_workspaces_list",
+    "climax_execution_capabilities",
+    "climax_execution_submit",
+    "climax_execution_get",
+    "climax_execution_cancel"
+  ]
+}

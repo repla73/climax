@@ -1,0 +1,7 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/example/project/tree/main/schemas/v1/tools/climax_workspaces_list.request.schema.json",
+  "type":"object","additionalProperties":false,
+  "properties":{"request_id":{"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9._:/@+-]+$"}},
+  "required":["request_id"]
+}

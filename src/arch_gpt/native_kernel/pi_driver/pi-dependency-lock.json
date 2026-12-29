@@ -1,0 +1,20 @@
+{
+  "schema": "arch-gpt-pi-driver-dependency-lock/v1",
+  "package": "@earendil-works/pi-coding-agent@0.84.2",
+  "upstream": {
+    "repository": "earendil-works/pi",
+    "release": "v0.84.2",
+    "commit": "914cf1472e715297caa30db4b9535d534a9eb718",
+    "package_json": {
+      "path": "packages/coding-agent/package.json",
+      "git_blob_sha1": "58d9dd64d57ce37477fd0376904513a3d470e109"
+    },
+    "npm_shrinkwrap": {
+      "path": "packages/coding-agent/npm-shrinkwrap.json",
+      "git_blob_sha1": "2f2c309b35091edd4173ac6efa2a8f9aa3f6584c",
+      "lockfile_version": 3
+    }
+  },
+  "public_seam": ["createBashToolDefinition", "BashOperations"],
+  "forbidden_effect_paths": ["createLocalBashOperations", "ExtensionAPI.exec", "execCommand"]
+}
